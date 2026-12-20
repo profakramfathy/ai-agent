@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الوكلاء الأذكياء | روافد RAWAFED</title>
+  <meta name="description" content="منصة الوكلاء الأذكياء المستقلة ضمن منظومة روافد RAWAFED: أربعة وكلاء أذكياء بصفحات وأيقونات مستقلة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'Tajawal', 'sans-serif'] },
+          colors: {
+            petrol: { 950: '#041219', 900: '#071e28', 800: '#0c2f3e' },
+            turquoise: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488' },
+            gold: { 400: '#fbbf24', 500: '#d4af37' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --card: rgba(255,255,255,0.88);
+      --text: #0c2f3e;
+      --muted: #475569;
+      --border: rgba(12,47,62,0.14);
+    }
+    html.dark {
+      --bg: #041219;
+      --card: rgba(7,30,40,0.72);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(45,212,191,0.2);
+    }
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(20,184,166,0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(212,175,55,0.12), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #2dd4bf 0%, #ffffff 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html:not(.dark) .gradient-text {
+      background: linear-gradient(135deg, #0d9488 0%, #0c2f3e 55%, #b8941f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .page-panel { display: none; animation: fadeIn 0.25s ease; }
+    .page-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @media print { .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+  </style>
+</head>
+<body class="antialiased selection:bg-turquoise-500 selection:text-petrol-950">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass border-b border-[var(--border)] no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-right group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#20c9a6] via-[#0ea591] to-[#086d68] flex items-center justify-center shadow-lg ring-1 ring-gold-400/50 group-hover:scale-105 transition shrink-0">
+          <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" aria-label="أيقونة روافد">
+            <path d="M9 14C17 14 19 21 24 24" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M39 14C31 14 29 21 24 24" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M11 35C18 33 21 28 24 24" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M37 35C30 33 27 28 24 24" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M24 24V9" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M19.5 13.5L24 8.5L28.5 13.5" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="24" r="4.2" fill="#041219" stroke="#ffffff" stroke-width="2.2"/>
+            <circle cx="24" cy="24" r="1.8" fill="#fbbf24"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-black text-sm sm:text-base group-hover:text-turquoise-400 transition">الوكلاء الأذكياء</div>
+          <div class="text-[11px] text-[var(--muted)]">روافد RAWAFED • أ.د. أكرم فتحى مصطفى</div>
+        </div>
+      </button>
+
+      <!-- Independent Page Switcher -->
+      <nav class="hidden lg:flex items-center gap-1.5" aria-label="صفحات الوكلاء">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition">الرئيسية</button>
+        <button data-nav="agent1" onclick="navigateTo('agent1')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition">1. خطة الدرس</button>
+        <button data-nav="agent2" onclick="navigateTo('agent2')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition">2. مولّد الأسئلة</button>
+        <button data-nav="agent3" onclick="navigateTo('agent3')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition">3. الأنشطة</button>
+        <button data-nav="agent4" onclick="navigateTo('agent4')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition">4. الوسائط والعروض</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" class="p-2.5 rounded-xl glass hover:border-turquoise-400 transition" aria-label="تبديل النمط">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-gold-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-petrol-800"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-nav -->
+    <div class="flex lg:hidden items-center gap-1.5 px-4 pb-3 overflow-x-auto">
+      <button data-nav="home" onclick="navigateTo('home')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">الرئيسية</button>
+      <button data-nav="agent1" onclick="navigateTo('agent1')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">وكيل 1</button>
+      <button data-nav="agent2" onclick="navigateTo('agent2')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">وكيل 2</button>
+      <button data-nav="agent3" onclick="navigateTo('agent3')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">وكيل 3</button>
+      <button data-nav="agent4" onclick="navigateTo('agent4')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">وكيل 4</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <!-- ==================== HUB HOME PAGE ==================== -->
+    <section id="page-home" class="page-panel active">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-turquoise-500/15 border border-turquoise-400/30 text-turquoise-400 text-xs font-extrabold mb-4">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+          <span>منصة مستقلة • 4 وكلاء بصفحات وأيقونات مستقلة</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-black gradient-text mb-3">الوكلاء الأذكياء</h1>
+        <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+          بيئة متكاملة ضمن منظومة <strong>روافد RAWAFED</strong> تمنح كل وكيل ذكي صفحة مستقلة وهوية بصرية وأيقونة معبرة لخدمة معلمي المرحلة الإعدادية ومقررات تكنولوجيا المعلومات والمناهج التعليمية.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Agent 1 -->
+        <article class="glass rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-turquoise-400/60 transition">
+          <div class="flex items-start gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-800 flex items-center justify-center shadow-lg shrink-0 ring-1 ring-white/20">
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" aria-label="أيقونة وكيل خطة الدرس">
+                <rect x="9" y="7" width="30" height="34" rx="5" stroke="#ffffff" stroke-width="2.6"/>
+                <path d="M15 15H33M15 22H29M15 29H24" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="33" cy="34" r="7" fill="#041219" stroke="#2dd4bf" stroke-width="2.2"/>
+                <path d="M30.5 34L32.3 35.8L36 32" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold text-turquoise-400">الوكيل الأول • صفحة مستقلة</span>
+              <h2 class="text-xl font-black mt-0.5">وكيل خطة درس تكنولوجيا المعلومات</h2>
+              <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
+                إنشاء خطة درس متكاملة لمعلم المرحلة الإعدادية لدروس كتاب تكنولوجيا المعلومات (الأهداف، التمهيد، الشرح، التطبيق المعملي، التقويم).
+              </p>
+            </div>
+          </div>
+          <button onclick="navigateTo('agent1')" class="w-full py-3 rounded-xl bg-gradient-to-r from-turquoise-500 to-teal-600 text-petrol-950 font-extrabold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+            <span>دخول صفحة الوكيل الأول</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+        </article>
+
+        <!-- Agent 2 -->
+        <article class="glass rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-gold-400/60 transition">
+          <div class="flex items-start gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-lg shrink-0 ring-1 ring-white/20">
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" aria-label="أيقونة وكيل توليد الأسئلة">
+                <path d="M24 8C16.8 8 11 13.2 11 19.6C11 23.3 13 26.6 16.2 28.7V37L23.2 32.3C23.5 32.3 23.7 32.3 24 32.3C31.2 32.3 37 27.1 37 20.7C37 13.2 31.2 8 24 8Z" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M21 17.5C21 15.7 22.3 14.5 24.2 14.5C26 14.5 27.3 15.6 27.3 17.3C27.3 19.4 24.6 20.2 24.6 22.6" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="24.6" cy="26.5" r="1.6" fill="#fbbf24"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold text-gold-400">الوكيل الثاني • صفحة مستقلة</span>
+              <h2 class="text-xl font-black mt-0.5">وكيل توليد الأسئلة الذكي</h2>
+              <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
+                يرفع المعلم محتوى أي مقرر (ملف أو نص) ويحدد نوع الأسئلة وعددها ليقوم الوكيل بتوليد بنك أسئلة منظم مع نموذج إجابة.
+              </p>
+            </div>
+          </div>
+          <button onclick="navigateTo('agent2')" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 text-petrol-950 font-extrabold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+            <span>دخول صفحة الوكيل الثاني</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+        </article>
+
+        <!-- Agent 3 -->
+        <article class="glass rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-emerald-400/60 transition">
+          <div class="flex items-start gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-800 flex items-center justify-center shadow-lg shrink-0 ring-1 ring-white/20">
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" aria-label="أيقونة وكيل الأنشطة التعليمية">
+                <circle cx="16" cy="17" r="6" stroke="#ffffff" stroke-width="2.5"/>
+                <circle cx="32" cy="31" r="6" stroke="#fde68a" stroke-width="2.5"/>
+                <path d="M22 17H28C30.2 17 32 18.8 32 21V25M26 31H20C17.8 31 16 29.2 16 27V23" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M35 12L36.5 15.5L40 17L36.5 18.5L35 22L33.5 18.5L30 17L33.5 15.5L35 12Z" fill="#fbbf24"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold text-emerald-400">الوكيل الثالث • صفحة مستقلة</span>
+              <h2 class="text-xl font-black mt-0.5">وكيل توليد الأنشطة التعليمية</h2>
+              <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
+                يرفع المعلم محتوى المقرر ليولّد الوكيل أنشطة صفية، تعاونية، ومختبرية تطبيقية مع معايير تقويم واضحة.
+              </p>
+            </div>
+          </div>
+          <button onclick="navigateTo('agent3')" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-600 text-petrol-950 font-extrabold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+            <span>دخول صفحة الوكيل الثالث</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+        </article>
+
+        <!-- Agent 4 -->
+        <article class="glass rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-purple-400/60 transition">
+          <div class="flex items-start gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-800 flex items-center justify-center shadow-lg shrink-0 ring-1 ring-white/20">
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" aria-label="أيقونة وكيل الوسائط والعروض">
+                <rect x="7" y="10" width="34" height="23" rx="4" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M21 16.5L29.5 21.5L21 26.5V16.5Z" fill="#fbbf24"/>
+                <path d="M24 33V40M16 40H32" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold text-purple-400">الوكيل الرابع • صفحة مستقلة</span>
+              <h2 class="text-xl font-black mt-0.5">وكيل الوسائط والعروض التقديمية</h2>
+              <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
+                يرفع المعلم محتوى المقرر ليولّد الوكيل عروضاً تقديمية (شرائح وملاحظات متحدث) وسيناريوهات وسائط متعددة وإنفوجرافيك.
+              </p>
+            </div>
+          </div>
+          <button onclick="navigateTo('agent4')" class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-extrabold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+            <span>دخول صفحة الوكيل الرابع</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== AGENT 1 INDEPENDENT PAGE ==================== -->
+    <section id="page-agent1" class="page-panel">
+      <div class="glass rounded-3xl p-6 sm:p-8 border-t-4 border-turquoise-400">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--border)] mb-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-800 flex items-center justify-center shadow-lg shrink-0">
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
+                <rect x="9" y="7" width="30" height="34" rx="5" stroke="#ffffff" stroke-width="2.6"/>
+                <path d="M15 15H33M15 22H29M15 29H24" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="33" cy="34" r="7" fill="#041219" stroke="#2dd4bf" stroke-width="2.2"/>
+                <path d="M30.5 34L32.3 35.8L36 32" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold text-turquoise-400">صفحة الوكيل 1 • المرحلة الإعدادية</span>
+              <h1 class="text-2xl sm:text-3xl font-black">وكيل إنشاء خطة درس — تكنولوجيا المعلومات</h1>
+            </div>
+          </div>
+          <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl glass text-xs font-bold hover:border-turquoise-400 transition no-print">← العودة للمنصة</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4 no-print">
+            <label class="block text-xs font-extrabold">الصف الدراسي
+              <select id="a1-grade" class="mt-1.5 w-full p-3 rounded-xl glass text-sm">
+                <option>الأول الإعدادي</option>
+                <option>الثاني الإعدادي</option>
+                <option>الثالث الإعدادي</option>
+              </select>
+            </label>
+            <label class="block text-xs font-extrabold">عنوان الدرس (من كتاب تكنولوجيا المعلومات)
+              <input id="a1-lesson" type="text" placeholder="مثال: الشبكات وأمن المعلومات" class="mt-1.5 w-full p-3 rounded-xl glass text-sm" />
+            </label>
+            <label class="block text-xs font-extrabold">مدة الحصة (دقيقة)
+              <input id="a1-duration" type="number" value="45" min="20" max="120" class="mt-1.5 w-full p-3 rounded-xl glass text-sm" />
+            </label>
+            <label class="block text-xs font-extrabold">ملاحظات إضافية للمعلم (اختياري)
+              <textarea id="a1-notes" rows="3" placeholder="مثال: التركيز على أمثلة عملية داخل معمل الحاسب..." class="mt-1.5 w-full p-3 rounded-xl glass text-sm"></textarea>
+            </label>
+            <button onclick="genAgent1()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-turquoise-500 to-teal-600 text-petrol-950 font-black text-sm hover:opacity-95 transition">إنشاء خطة الدرس</button>
+          </div>
+          <div class="lg:col-span-7 flex flex-col glass rounded-2xl p-5 min-h-[360px]">
+            <div class="flex items-center justify-between gap-2 mb-3 no-print">
+              <span class="text-xs font-extrabold text-turquoise-400">خطة الدرس الجاهزة</span>
+              <div class="flex gap-2">
+                <button onclick="copyEl('a1-out')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-turquoise-400">نسخ</button>
+                <button onclick="downloadTxt('a1-out', 'lesson-plan.txt')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-turquoise-400">تنزيل TXT</button>
+                <button onclick="window.print()" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-gold-400">طباعة</button>
+              </div>
+            </div>
+            <pre id="a1-out" class="flex-1 whitespace-pre-wrap font-cairo text-sm leading-relaxed">أدخل بيانات الدرس واضغط «إنشاء خطة الدرس» لتوليد خطة متكاملة.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AGENT 2 INDEPENDENT PAGE ==================== -->
+    <section id="page-agent2" class="page-panel">
+      <div class="glass rounded-3xl p-6 sm:p-8 border-t-4 border-gold-400">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--border)] mb-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-lg shrink-0">
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
+                <path d="M24 8C16.8 8 11 13.2 11 19.6C11 23.3 13 26.6 16.2 28.7V37L23.2 32.3C23.5 32.3 23.7 32.3 24 32.3C31.2 32.3 37 27.1 37 20.7C37 13.2 31.2 8 24 8Z" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M21 17.5C21 15.7 22.3 14.5 24.2 14.5C26 14.5 27.3 15.6 27.3 17.3C27.3 19.4 24.6 20.2 24.6 22.6" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="24.6" cy="26.5" r="1.6" fill="#fbbf24"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold text-gold-400">صفحة الوكيل 2 • أي مقرر دراسي</span>
+              <h1 class="text-2xl sm:text-3xl font-black">وكيل توليد الأسئلة الذكي</h1>
+            </div>
+          </div>
+          <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl glass text-xs font-bold hover:border-gold-400 transition no-print">← العودة للمنصة</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4 no-print">
+            <label class="block text-xs font-extrabold">رفع ملف محتوى المقرر (TXT / MD / CSV)
+              <input type="file" accept=".txt,.md,.csv" onchange="loadFileInto('a2-content', this)" class="mt-1.5 w-full text-xs text-[var(--muted)]" />
+            </label>
+            <label class="block text-xs font-extrabold">محتوى المقرر
+              <textarea id="a2-content" rows="5" placeholder="الصق محتوى المقرر هنا أو ارفع ملفاً..." class="mt-1.5 w-full p-3 rounded-xl glass text-sm"></textarea>
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="block text-xs font-extrabold">نوع الأسئلة
+                <select id="a2-type" class="mt-1.5 w-full p-3 rounded-xl glass text-sm">
+                  <option>اختيار من متعدد</option>
+                  <option>صح وخطأ</option>
+                  <option>مقالية وتحليلية</option>
+                  <option>متنوعة</option>
+                </select>
+              </label>
+              <label class="block text-xs font-extrabold">عدد الأسئلة
+                <input id="a2-count" type="number" value="6" min="1" max="40" class="mt-1.5 w-full p-3 rounded-xl glass text-sm" />
+              </label>
+            </div>
+            <button onclick="genAgent2()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 text-petrol-950 font-black text-sm hover:opacity-95 transition">توليد الأسئلة</button>
+          </div>
+          <div class="lg:col-span-7 flex flex-col glass rounded-2xl p-5 min-h-[360px]">
+            <div class="flex items-center justify-between gap-2 mb-3 no-print">
+              <span class="text-xs font-extrabold text-gold-400">الأسئلة المولّدة</span>
+              <div class="flex gap-2">
+                <button onclick="copyEl('a2-out')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-gold-400">نسخ</button>
+                <button onclick="downloadTxt('a2-out', 'questions-bank.txt')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-gold-400">تنزيل TXT</button>
+              </div>
+            </div>
+            <pre id="a2-out" class="flex-1 whitespace-pre-wrap font-cairo text-sm leading-relaxed">ارفع محتوى المقرر وحدد النوع والعدد ثم اضغط «توليد الأسئلة».</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AGENT 3 INDEPENDENT PAGE ==================== -->
+    <section id="page-agent3" class="page-panel">
+      <div class="glass rounded-3xl p-6 sm:p-8 border-t-4 border-emerald-400">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--border)] mb-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-800 flex items-center justify-center shadow-lg shrink-0">
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
+                <circle cx="16" cy="17" r="6" stroke="#ffffff" stroke-width="2.5"/>
+                <circle cx="32" cy="31" r="6" stroke="#fde68a" stroke-width="2.5"/>
+                <path d="M22 17H28C30.2 17 32 18.8 32 21V25M26 31H20C17.8 31 16 29.2 16 27V23" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M35 12L36.5 15.5L40 17L36.5 18.5L35 22L33.5 18.5L30 17L33.5 15.5L35 12Z" fill="#fbbf24"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold text-emerald-400">صفحة الوكيل 3 • تصميم التعلّم النشط</span>
+              <h1 class="text-2xl sm:text-3xl font-black">وكيل توليد الأنشطة التعليمية</h1>
+            </div>
+          </div>
+          <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl glass text-xs font-bold hover:border-emerald-400 transition no-print">← العودة للمنصة</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4 no-print">
+            <label class="block text-xs font-extrabold">رفع ملف محتوى المقرر (TXT / MD / CSV)
+              <input type="file" accept=".txt,.md,.csv" onchange="loadFileInto('a3-content', this)" class="mt-1.5 w-full text-xs text-[var(--muted)]" />
+            </label>
+            <label class="block text-xs font-extrabold">محتوى المقرر
+              <textarea id="a3-content" rows="6" placeholder="الصق محتوى المقرر لتوليد أنشطة تعليمية..." class="mt-1.5 w-full p-3 rounded-xl glass text-sm"></textarea>
+            </label>
+            <label class="block text-xs font-extrabold">نوع الأنشطة المطلوبة
+              <select id="a3-mode" class="mt-1.5 w-full p-3 rounded-xl glass text-sm">
+                <option>أنشطة تعاونية ومجموعات</option>
+                <option>أنشطة مختبرية وعملية</option>
+                <option>مشاريع وحل مشكلات</option>
+              </select>
+            </label>
+            <button onclick="genAgent3()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-600 text-petrol-950 font-black text-sm hover:opacity-95 transition">توليد الأنشطة التعليمية</button>
+          </div>
+          <div class="lg:col-span-7 flex flex-col glass rounded-2xl p-5 min-h-[360px]">
+            <div class="flex items-center justify-between gap-2 mb-3 no-print">
+              <span class="text-xs font-extrabold text-emerald-400">الأنشطة التعليمية المقترحة</span>
+              <div class="flex gap-2">
+                <button onclick="copyEl('a3-out')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-emerald-400">نسخ</button>
+                <button onclick="downloadTxt('a3-out', 'learning-activities.txt')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-emerald-400">تنزيل TXT</button>
+              </div>
+            </div>
+            <pre id="a3-out" class="flex-1 whitespace-pre-wrap font-cairo text-sm leading-relaxed">ارفع محتوى المقرر واضغط «توليد الأنشطة التعليمية».</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AGENT 4 INDEPENDENT PAGE ==================== -->
+    <section id="page-agent4" class="page-panel">
+      <div class="glass rounded-3xl p-6 sm:p-8 border-t-4 border-purple-400">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--border)] mb-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-800 flex items-center justify-center shadow-lg shrink-0">
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
+                <rect x="7" y="10" width="34" height="23" rx="4" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M21 16.5L29.5 21.5L21 26.5V16.5Z" fill="#fbbf24"/>
+                <path d="M24 33V40M16 40H32" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold text-purple-400">صفحة الوكيل 4 • الإنتاج البصري</span>
+              <h1 class="text-2xl sm:text-3xl font-black">وكيل توليد الوسائط والعروض التقديمية</h1>
+            </div>
+          </div>
+          <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl glass text-xs font-bold hover:border-purple-400 transition no-print">← العودة للمنصة</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4 no-print">
+            <label class="block text-xs font-extrabold">رفع ملف محتوى المقرر (TXT / MD / CSV)
+              <input type="file" accept=".txt,.md,.csv" onchange="loadFileInto('a4-content', this)" class="mt-1.5 w-full text-xs text-[var(--muted)]" />
+            </label>
+            <label class="block text-xs font-extrabold">محتوى المقرر
+              <textarea id="a4-content" rows="6" placeholder="الصق محتوى المقرر لبناء شرائح العرض والوسائط..." class="mt-1.5 w-full p-3 rounded-xl glass text-sm"></textarea>
+            </label>
+            <label class="block text-xs font-extrabold">نوع الوسائط / العرض
+              <select id="a4-type" class="mt-1.5 w-full p-3 rounded-xl glass text-sm">
+                <option>عرض تقديمي (شرائح + ملاحظات متحدث)</option>
+                <option>سيناريو إنفوجرافيك وفيديو تعليمي</option>
+                <option>حقيبة وسائط متعددة متكاملة</option>
+              </select>
+            </label>
+            <button onclick="genAgent4()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-black text-sm hover:opacity-95 transition">توليد الوسائط والعروض</button>
+          </div>
+          <div class="lg:col-span-7 flex flex-col glass rounded-2xl p-5 min-h-[360px]">
+            <div class="flex items-center justify-between gap-2 mb-3 no-print">
+              <span class="text-xs font-extrabold text-purple-400">مخطط العرض والوسائط</span>
+              <div class="flex gap-2">
+                <button onclick="copyEl('a4-out')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-purple-400">نسخ</button>
+                <button onclick="downloadTxt('a4-out', 'media-presentation.txt')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-purple-400">تنزيل TXT</button>
+              </div>
+            </div>
+            <pre id="a4-out" class="flex-1 whitespace-pre-wrap font-cairo text-sm leading-relaxed">ارفع محتوى المقرر واضغط «توليد الوسائط والعروض».</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[var(--border)] glass mt-16 py-8 px-4 text-center text-xs text-[var(--muted)] no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>منصة <strong>الوكلاء الأذكياء</strong> — منظومة روافد RAWAFED</div>
+      <div>الأستاذ الدكتور / أكرم فتحى مصطفى • أستاذ تكنولوجيا التعليم — كلية التربية النوعية — جامعة قنا</div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-6 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold shadow-xl no-print">
+    <i data-lucide="check-circle" class="w-4 h-4"></i>
+    <span id="toast-text">تم النسخ بنجاح</span>
+  </div>
+
+  <script>
+    const pages = ['home', 'agent1', 'agent2', 'agent3', 'agent4'];
+    function navigateTo(page) {
+      if (!pages.includes(page)) page = 'home';
+      pages.forEach(p => {
+        document.getElementById('page-' + p).classList.toggle('active', p === page);
+      });
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const active = btn.dataset.nav === page;
+        btn.className = 'nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ' +
+          (active ? 'bg-turquoise-500 text-petrol-950' : 'glass hover:border-turquoise-400');
+      });
+      window.location.hash = page === 'home' ? '' : '#' + page;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2400);
+    }
+
+    function copyEl(id) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard?.writeText(text).then(() => showToast('تم نسخ المحتوى بنجاح'));
+    }
+
+    function downloadTxt(id, filename) {
+      const text = document.getElementById(id).textContent;
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تنزيل الملف: ' + filename);
+    }
+
+    function loadFileInto(textareaId, input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById(textareaId).value = String(reader.result || '').slice(0, 12000);
+        showToast('تم تحميل الملف: ' + file.name);
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function genAgent1() {
+      const grade = document.getElementById('a1-grade').value;
+      const lesson = document.getElementById('a1-lesson').value.trim() || 'أساسيات الحوسبة والشبكات';
+      const dur = document.getElementById('a1-duration').value || 45;
+      const notes = document.getElementById('a1-notes').value.trim();
+      document.getElementById('a1-out').textContent =
+`خطة درس — كتاب تكنولوجيا المعلومات (${grade})
+عنوان الدرس: ${lesson} | زمن الحصة: ${dur} دقيقة
+
+1. الأهداف التعليمية:
+   - أن يتعرف الطالب المفاهيم الأساسية لدرس "${lesson}".
+   - أن يطبق خطوات عملية صحيحة مرتبطة بالدرس.
+   - أن يلتزم بقواعد الاستخدام الآمن والأخلاقي للتقنية.
+2. التمهيد (5 دقائق): طرح سؤال محفّز يربط الدرس بخبرات الطلاب اليومية.
+3. العرض والشرح (20 دقيقة): تبسيط المفاهيم مدعوماً بالأمثلة والمخططات.
+4. التطبيق العملي (12 دقيقة): تنفيذ مهمة تطبيقية على جهاز الحاسب.
+5. التقويم والغلق (8 دقائق): أسئلة سريعة وتكليف منزلي تطبيقي.` + (notes ? `
+
+ملاحظات المعلم: ${notes}` : '');
+    }
+
+    function genAgent2() {
+      const content = document.getElementById('a2-content').value.trim() || 'المحتوى المرفوع للمقرر';
+      const type = document.getElementById('a2-type').value;
+      const count = Math.max(1, Math.min(40, Number(document.getElementById('a2-count').value) || 6));
+      const lines = content.split(/[\n.،؛]+/).map(s => s.trim()).filter(s => s.length > 8);
+      const items = Array.from({ length: count }, (_, i) => {
+        const ref = lines[i % Math.max(1, lines.length)] || content.slice(0, 90);
+        if (type === 'اختيار من متعدد') {
+          return `${i + 1}. ما الفكرة الأساسية المرتبطة بـ "${ref.slice(0, 75)}"؟\n   أ) تعريف المفهوم وتطبيقه   ب) تجاهل المعايير   ج) إيقاف التشغيل   د) لا شيء مما سبق`;
+        }
+        if (type === 'صح وخطأ') {
+          return `${i + 1}. (  ) يشير النص إلى أن "${ref.slice(0, 85)}" يمثل مبدأً أساسياً في المقرر.`;
+        }
+        if (type === 'مقالية وتحليلية') {
+          return `${i + 1}. حلّل العبارة التالية وبيّن أثرها التطبيقي: "${ref.slice(0, 95)}".`;
+        }
+        return `${i + 1}. [متنوع] ناقش وطبّق مفهوم: "${ref.slice(0, 85)}".`;
+      }).join('\n\n');
+      document.getElementById('a2-out').textContent = `بنك الأسئلة المولّد (${count} سؤال — ${type}):\n\n${items}`;
+    }
+
+    function genAgent3() {
+      const content = document.getElementById('a3-content').value.trim() || 'المحتوى المرفوع للمقرر';
+      const mode = document.getElementById('a3-mode').value;
+      document.getElementById('a3-out').textContent =
+`أنشطة تعليمية — ${mode}
+المرجع: ${content.slice(0, 120)}
+
+- النشاط 1 (استكشاف): استخراج أبرز المفاهيم والمصطلحات من المحتوى.
+- النشاط 2 (تطبيق): بناء خريطة ذهنية أو نموذج عملي يوضح العلاقات.
+- النشاط 3 (تقويم أقران): عرض المخرجات وتبادل التغذية الراجعة بين المجموعات.
+- معيار التقويم: دقة المحتوى (40%)، التطبيق العملي (40%)، العمل الجماعي (20%).`;
+    }
+
+    function genAgent4() {
+      const content = document.getElementById('a4-content').value.trim() || 'المحتوى المرفوع للمقرر';
+      const type = document.getElementById('a4-type').value;
+      document.getElementById('a4-out').textContent =
+`مخطط ${type}
+المرجع: ${content.slice(0, 120)}
+
+- الشريحة 1: العنوان والهدف العام للدرس.
+- الشريحة 2: مخطط مفاهيمي بصري للمحتوى.
+- الشريحة 3: إنفوجرافيك ومقطع توضيحي قصير (60 ثانية).
+- الشريحة 4: تطبيق عملي وملخص ختامي.
+- ملاحظات المتحدث: الربط بين الصورة الذهنية والمثال التطبيقي في كل شريحة.`;
+    }
+
+    const initialHash = (window.location.hash || '').replace('#', '');
+    navigateTo(pages.includes(initialHash) ? initialHash : 'home');
+    lucide.createIcons();
+  </script>
+</body>
+</html>
