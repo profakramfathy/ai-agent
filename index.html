@@ -3,60 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الوكلاء الأذكياء | روافد RAWAFED</title>
-  <meta name="description" content="منصة الوكلاء الأذكياء المستقلة ضمن منظومة روافد RAWAFED: أربعة وكلاء أذكياء بصفحات وأيقونات مستقلة." />
+  <title>روافد RAWAFED | الأستاذ الدكتور / أكرم فتحى مصطفى</title>
+  <meta name="description" content="روافد RAWAFED — SMART ECOSYSTEM: منظومة رقمية متكاملة تجمع أدوات التقويم والتقييم والتحليل والمعرفة في بيئة واحدة." />
+  <meta name="theme-color" content="#041219" />
+  <meta property="og:title" content="روافد RAWAFED | الأستاذ الدكتور / أكرم فتحى مصطفى" />
+  <meta property="og:description" content="منصات متعددة.. رؤية واحدة. منظومة رقمية متكاملة تجمع أدوات التقويم والتقييم والتحليل والمعرفة في بيئة واحدة." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "روافد RAWAFED",
+      "alternateName": "SMART ECOSYSTEM",
+      "description": "منظومة رقمية متكاملة تجمع أدوات التقويم والتقييم والتحليل والمعرفة في بيئة واحدة.",
+      "author": {
+        "@type": "Person",
+        "name": "أكرم فتحى مصطفى",
+        "jobTitle": "أستاذ تكنولوجيا التعليم",
+        "affiliation": "جامعة قنا"
+      }
+    }
+  </script>
+  <!-- Fonts: Cairo & Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { cairo: ['Cairo', 'Tajawal', 'sans-serif'] },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
           colors: {
-            petrol: { 950: '#041219', 900: '#071e28', 800: '#0c2f3e' },
-            turquoise: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488' },
-            gold: { 400: '#fbbf24', 500: '#d4af37' }
+            petrol: {
+              950: '#041219',
+              900: '#071e28',
+              800: '#0c2f3e',
+              700: '#124256',
+            },
+            turquoise: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#d4af37',
+              600: '#b8941f',
+            }
           }
         }
       }
     }
   </script>
+
   <style>
     :root {
-      --bg: #f4f7f9;
-      --card: rgba(255,255,255,0.88);
-      --text: #0c2f3e;
-      --muted: #475569;
-      --border: rgba(12,47,62,0.14);
+      --bg-primary: #f4f7f9;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --text-primary: #0c2f3e;
+      --text-muted: #475569;
+      --border-color: rgba(12, 47, 62, 0.12);
     }
     html.dark {
-      --bg: #041219;
-      --card: rgba(7,30,40,0.72);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(45,212,191,0.2);
+      --bg-primary: #041219;
+      --bg-card: rgba(7, 30, 40, 0.65);
+      --text-primary: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: rgba(45, 212, 191, 0.18);
     }
+
     body {
       font-family: 'Cairo', 'Tajawal', sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(20,184,166,0.14), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(212,175,55,0.12), transparent 36%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
     }
-    .glass {
-      background: var(--card);
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
+
+    /* Spotlight Glow */
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(45, 212, 191, 0.18), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 20px 45px -15px rgba(20, 184, 166, 0.22);
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #2dd4bf, #d4af37);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+    html[dir="ltr"] #scroll-progress {
+      right: auto;
+      left: 0;
+    }
+
     .gradient-text {
-      background: linear-gradient(135deg, #2dd4bf 0%, #ffffff 50%, #fbbf24 100%);
+      background: linear-gradient(135deg, #2dd4bf 0%, #ffffff 50%, #d4af37 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -65,540 +154,1059 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .page-panel { display: none; animation: fadeIn 0.25s ease; }
-    .page-panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    @media print { .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      70%, 100% { transform: scale(2.2); opacity: 0; }
+    }
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #10b981;
+      animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    @keyframes orbit-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .logo-orbit {
+      transform-origin: 32px 32px;
+      animation: orbit-slow 24s linear infinite;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--rawafed-font-scale, 100%);
+    }
+    html.high-contrast {
+      --bg-primary: #000000;
+      --bg-card: rgba(10, 15, 20, 0.96);
+      --text-primary: #ffffff;
+      --text-muted: #e2e8f0;
+      --border-color: rgba(251, 191, 36, 0.65);
+    }
+    html:not(.dark).high-contrast {
+      --bg-primary: #ffffff;
+      --bg-card: #ffffff;
+      --text-primary: #000000;
+      --text-muted: #1e293b;
+      --border-color: #0c2f3e;
+    }
+    html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    html.dyslexia-font body {
+      letter-spacing: 0.03em;
+      word-spacing: 0.12em;
+      line-height: 1.85;
+    }
+    :focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; border-radius: 8px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+    @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+    .pop { animation: pop .45s ease; }
   </style>
 </head>
-<body class="antialiased selection:bg-turquoise-500 selection:text-petrol-950">
+<body class="antialiased selection:bg-turquoise-500 selection:text-white">
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 glass border-b border-[var(--border)] no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-right group">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#20c9a6] via-[#0ea591] to-[#086d68] flex items-center justify-center shadow-lg ring-1 ring-gold-400/50 group-hover:scale-105 transition shrink-0">
-          <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" aria-label="أيقونة روافد">
-            <path d="M9 14C17 14 19 21 24 24" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M39 14C31 14 29 21 24 24" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M11 35C18 33 21 28 24 24" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M37 35C30 33 27 28 24 24" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M24 24V9" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M19.5 13.5L24 8.5L28.5 13.5" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="24" cy="24" r="4.2" fill="#041219" stroke="#ffffff" stroke-width="2.2"/>
-            <circle cx="24" cy="24" r="1.8" fill="#fbbf24"/>
-          </svg>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- 3D Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 border-b border-[var(--border-color)] bg-[var(--bg-card)] backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a href="https://profakram-cv.vercel.app/" target="_blank" rel="noopener" class="flex items-center gap-3 group">
+          <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-[#20c9a6] via-[#0ea591] to-[#086d68] flex items-center justify-center shadow-lg shadow-turquoise-500/25 ring-1 ring-gold-400/50 group-hover:scale-105 group-hover:ring-turquoise-300 transition duration-300 shrink-0">
+            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="أيقونة روافد">
+              <path d="M9 14C17 14 19 21 24 24" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M39 14C31 14 29 21 24 24" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M11 35C18 33 21 28 24 24" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M37 35C30 33 27 28 24 24" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M24 24V9" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M19.5 13.5L24 8.5L28.5 13.5" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="24" cy="24" r="4.2" fill="#041219" stroke="#ffffff" stroke-width="2.2" />
+              <circle cx="24" cy="24" r="1.8" fill="#fbbf24" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-extrabold text-sm md:text-base flex items-center gap-2 group-hover:text-turquoise-400 transition" data-i18n="nav_title">
+              روافد RAWAFED
+            </div>
+            <div class="text-xs text-[var(--text-muted)] flex items-center gap-1" data-i18n="nav_sub">
+              الأستاذ الدكتور / أكرم فتحى مصطفى
+            </div>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Command Palette Button -->
+          <button id="open-cmd" class="hidden md:flex items-center gap-2 px-3 py-2 rounded-xl border border-[var(--border-color)] hover:border-turquoise-400/50 text-xs text-[var(--text-muted)] transition" title="Command Palette (Ctrl+K)">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span data-i18n="search_short">بحث سريع</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-black/20 dark:bg-white/10 font-mono text-[10px]">Ctrl+K</kbd>
+          </button>
+
+          <!-- 3-Language Selector -->
+          <label class="sr-only" for="lang-select">Language</label>
+          <select id="lang-select" aria-label="Language" class="px-2 sm:px-2.5 py-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] hover:border-gold-500/50 text-xs font-bold transition cursor-pointer">
+            <option value="ar">AR</option>
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+          </select>
+
+          <!-- Accessibility Toggle -->
+          <button id="a11y-toggle" aria-expanded="false" aria-controls="a11y-panel" class="p-2 sm:p-2.5 rounded-xl border border-[var(--border-color)] hover:border-turquoise-400/50 transition flex items-center gap-1" title="Accessibility">
+            <i data-lucide="accessibility" class="w-4 h-4 text-turquoise-400"></i>
+            <span class="hidden lg:inline text-xs font-bold" data-i18n="a11y_btn">إتاحة الوصول</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" class="p-2 sm:p-2.5 rounded-xl border border-[var(--border-color)] hover:border-turquoise-400/50 transition" aria-label="Toggle Theme">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-gold-400"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-petrol-800"></i>
+          </button>
         </div>
-        <div>
-          <div class="font-black text-sm sm:text-base group-hover:text-turquoise-400 transition">الوكلاء الأذكياء</div>
-          <div class="text-[11px] text-[var(--muted)]">روافد RAWAFED • أ.د. أكرم فتحى مصطفى</div>
+      </div>
+    </header>
+
+    <!-- Accessibility Panel -->
+    <div id="a11y-panel" class="hidden fixed top-20 inset-x-3 sm:inset-x-auto sm:end-6 z-50 w-auto sm:w-80 glass-card rounded-2xl p-4 shadow-2xl border border-turquoise-400/40">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2 font-extrabold text-sm text-turquoise-400">
+          <i data-lucide="accessibility" class="w-4 h-4"></i>
+          <span data-i18n="a11y_title">إمكانية الوصول</span>
         </div>
-      </button>
+        <button id="a11y-close" class="p-1 rounded-lg hover:bg-white/10" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
 
-      <!-- Independent Page Switcher -->
-      <nav class="hidden lg:flex items-center gap-1.5" aria-label="صفحات الوكلاء">
-        <button data-nav="home" onclick="navigateTo('home')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition">الرئيسية</button>
-        <button data-nav="agent1" onclick="navigateTo('agent1')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition">1. خطة الدرس</button>
-        <button data-nav="agent2" onclick="navigateTo('agent2')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition">2. مولّد الأسئلة</button>
-        <button data-nav="agent3" onclick="navigateTo('agent3')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition">3. الأنشطة</button>
-        <button data-nav="agent4" onclick="navigateTo('agent4')" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition">4. الوسائط والعروض</button>
-      </nav>
+      <div class="mb-3">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="text-[var(--text-muted)] font-semibold" data-i18n="a11y_font_size">حجم الخط</span>
+          <span id="font-scale-label" class="font-mono font-bold text-gold-400">100%</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button id="font-dec" type="button" class="py-2 rounded-xl border border-[var(--border-color)] hover:border-turquoise-400 text-xs font-extrabold transition" data-i18n="a11y_smaller">تصغير A-</button>
+          <button id="font-reset" type="button" class="py-2 rounded-xl border border-[var(--border-color)] hover:border-gold-400 text-xs font-extrabold transition" data-i18n="a11y_reset">افتراضي</button>
+          <button id="font-inc" type="button" class="py-2 rounded-xl border border-[var(--border-color)] hover:border-turquoise-400 text-xs font-extrabold transition" data-i18n="a11y_larger">تكبير A+</button>
+        </div>
+      </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="toggleTheme()" class="p-2.5 rounded-xl glass hover:border-turquoise-400 transition" aria-label="تبديل النمط">
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-gold-400"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-petrol-800"></i>
+      <div class="space-y-2 text-xs font-bold">
+        <button id="toggle-contrast" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border border-[var(--border-color)] hover:border-turquoise-400 transition">
+          <span data-i18n="a11y_contrast">تباين عالٍ</span>
+          <span id="contrast-state" class="text-[11px] text-[var(--text-muted)]">OFF</span>
+        </button>
+        <button id="toggle-motion" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border border-[var(--border-color)] hover:border-turquoise-400 transition">
+          <span data-i18n="a11y_motion">تقليل الحركة</span>
+          <span id="motion-state" class="text-[11px] text-[var(--text-muted)]">OFF</span>
+        </button>
+        <button id="toggle-spacing" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border border-[var(--border-color)] hover:border-turquoise-400 transition">
+          <span data-i18n="a11y_spacing">تباعد مريح للقراءة</span>
+          <span id="spacing-state" class="text-[11px] text-[var(--text-muted)]">OFF</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Sub-nav -->
-    <div class="flex lg:hidden items-center gap-1.5 px-4 pb-3 overflow-x-auto">
-      <button data-nav="home" onclick="navigateTo('home')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">الرئيسية</button>
-      <button data-nav="agent1" onclick="navigateTo('agent1')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">وكيل 1</button>
-      <button data-nav="agent2" onclick="navigateTo('agent2')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">وكيل 2</button>
-      <button data-nav="agent3" onclick="navigateTo('agent3')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">وكيل 3</button>
-      <button data-nav="agent4" onclick="navigateTo('agent4')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold">وكيل 4</button>
-    </div>
-  </header>
+    <!-- Hero Section -->
+    <section class="relative pt-16 pb-20 px-4 sm:px-6 lg:px-8 text-center">
+      <div class="max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-turquoise-500/30 bg-turquoise-500/10 text-turquoise-600 dark:text-turquoise-400 text-xs font-bold mb-6">
+          <span class="relative w-2 h-2 rounded-full bg-emerald-500 status-dot"></span>
+          <i data-lucide="git-merge" class="w-3.5 h-3.5 text-gold-400"></i>
+          <span data-i18n="hero_badge">منصات متعددة.. رؤية واحدة.</span>
+        </div>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight mb-2 gradient-text leading-tight flex items-center justify-center gap-3" data-i18n="hero_title">
+          روافد RAWAFED
+        </h1>
 
-    <!-- ==================== HUB HOME PAGE ==================== -->
-    <section id="page-home" class="page-panel active">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-turquoise-500/15 border border-turquoise-400/30 text-turquoise-400 text-xs font-extrabold mb-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-gold-500/10 border border-gold-500/25 text-gold-600 dark:text-gold-400 text-xs font-extrabold tracking-widest uppercase mb-5">
           <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
-          <span>منصة مستقلة • 4 وكلاء بصفحات وأيقونات مستقلة</span>
+          <span data-i18n="ecosystem_tag">SMART ECOSYSTEM</span>
         </div>
-        <h1 class="text-4xl sm:text-5xl font-black gradient-text mb-3">الوكلاء الأذكياء</h1>
-        <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-          بيئة متكاملة ضمن منظومة <strong>روافد RAWAFED</strong> تمنح كل وكيل ذكي صفحة مستقلة وهوية بصرية وأيقونة معبرة لخدمة معلمي المرحلة الإعدادية ومقررات تكنولوجيا المعلومات والمناهج التعليمية.
+
+        <div class="mb-2">
+          <a href="https://profakram-cv.vercel.app/" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 text-xl md:text-2xl font-bold text-gold-600 dark:text-gold-400 hover:text-turquoise-500 dark:hover:text-turquoise-400 transition group">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-turquoise-400"></i>
+            <span data-i18n="prof_name">الأستاذ الدكتور / أكرم فتحى مصطفى</span>
+            <i data-lucide="external-link" class="w-4 h-4 opacity-70 group-hover:translate-x-[-2px] group-hover:-translate-y-0.5 transition"></i>
+          </a>
+        </div>
+
+        <p class="text-sm md:text-base text-[var(--text-muted)] font-medium mb-6 flex items-center justify-center gap-2" data-i18n="prof_role">
+          أستاذ تكنولوجيا التعليم - كلية التربية النوعية - جامعة قنا
         </p>
-      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Agent 1 -->
-        <article class="glass rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-turquoise-400/60 transition">
-          <div class="flex items-start gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-800 flex items-center justify-center shadow-lg shrink-0 ring-1 ring-white/20">
-              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" aria-label="أيقونة وكيل خطة الدرس">
-                <rect x="9" y="7" width="30" height="34" rx="5" stroke="#ffffff" stroke-width="2.6"/>
-                <path d="M15 15H33M15 22H29M15 29H24" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="33" cy="34" r="7" fill="#041219" stroke="#2dd4bf" stroke-width="2.2"/>
-                <path d="M30.5 34L32.3 35.8L36 32" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+        <p class="max-w-2xl mx-auto text-base md:text-lg leading-relaxed text-[var(--text-primary)]/90 mb-10" data-i18n="hero_desc">
+          منظومة رقمية متكاملة تجمع أدوات التقويم والتقييم والتحليل والمعرفة في بيئة واحدة.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#platforms" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-turquoise-500 to-turquoise-600 hover:from-turquoise-400 hover:to-turquoise-500 text-petrol-950 font-extrabold shadow-lg shadow-turquoise-500/25 transition hover:-translate-y-0.5">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+            <span data-i18n="hero_cta">استكشف الروافد</span>
+          </a>
+          <a href="https://profakram-cv.vercel.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl border border-gold-500/40 bg-gold-500/10 hover:bg-gold-500/20 text-gold-600 dark:text-gold-400 font-bold transition">
+            <i data-lucide="award" class="w-5 h-5"></i>
+            <span data-i18n="hero_cv">مؤسس المنصة</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platforms Section -->
+    <section id="platforms" class="px-4 sm:px-6 lg:px-8 mb-24 flex-1">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-black mb-2 flex items-center gap-2.5">
+              <i data-lucide="waypoints" class="w-7 h-7 text-turquoise-400"></i>
+              <span data-i18n="platforms_title">روافد المنظومة</span>
+            </h2>
+            <p class="text-sm text-[var(--text-muted)]" data-i18n="platforms_sub">خمس بوابات رقمية مستقلة تعمل بتكامل لدعم العملية التعليمية والبحثية</p>
+          </div>
+
+          <!-- Controls: Search & View Toggle -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 absolute top-1/2 -translate-y-1/2 right-3 text-[var(--text-muted)]"></i>
+              <input id="search-input" type="text" placeholder="ابحث عن رافد..." data-i18n-placeholder="search_placeholder"
+                class="w-48 sm:w-60 pr-9 pl-3 py-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-sm focus:outline-none focus:border-turquoise-400 transition" />
             </div>
-            <div>
-              <span class="text-[11px] font-extrabold text-turquoise-400">الوكيل الأول • صفحة مستقلة</span>
-              <h2 class="text-xl font-black mt-0.5">وكيل خطة درس تكنولوجيا المعلومات</h2>
-              <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
-                إنشاء خطة درس متكاملة لمعلم المرحلة الإعدادية لدروس كتاب تكنولوجيا المعلومات (الأهداف، التمهيد، الشرح، التطبيق المعملي، التقويم).
-              </p>
+            <div class="flex items-center p-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)]">
+              <button id="view-list" class="p-2 rounded-lg bg-turquoise-500/20 text-turquoise-500 transition" title="List View">
+                <i data-lucide="list" class="w-4 h-4"></i>
+              </button>
+              <button id="view-grid" class="p-2 rounded-lg text-[var(--text-muted)] hover:text-turquoise-400 transition" title="Grid View">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              </button>
             </div>
           </div>
-          <button onclick="navigateTo('agent1')" class="w-full py-3 rounded-xl bg-gradient-to-r from-turquoise-500 to-teal-600 text-petrol-950 font-extrabold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
-            <span>دخول صفحة الوكيل الأول</span>
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="filters" class="flex flex-wrap items-center gap-2 mb-8"></div>
+
+        <!-- Platforms Container -->
+        <div id="platforms-container" class="flex flex-col gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Collapsible Interactive Timeline -->
+    <section id="timeline" class="px-4 sm:px-6 lg:px-8 mb-24">
+      <div class="max-w-4xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 md:p-8">
+          <button id="timeline-toggle" class="w-full flex items-center justify-between text-right gap-4">
+            <div>
+              <h2 class="text-xl md:text-2xl font-black flex items-center gap-2">
+                <i data-lucide="trophy" class="w-6 h-6 text-gold-400"></i>
+                <span data-i18n="timeline_title">محطات وإنجازات وأوسمة</span>
+              </h2>
+              <p class="text-xs md:text-sm text-[var(--text-muted)] mt-1" data-i18n="timeline_sub">اضغط لاستعراض أبرز الجوائز الدولية والمحلية في المسيرة الأكاديمية</p>
+            </div>
+            <i id="timeline-chevron" data-lucide="chevron-down" class="w-6 h-6 text-turquoise-400 transition-transform duration-300"></i>
           </button>
-        </article>
 
-        <!-- Agent 2 -->
-        <article class="glass rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-gold-400/60 transition">
-          <div class="flex items-start gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-lg shrink-0 ring-1 ring-white/20">
-              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" aria-label="أيقونة وكيل توليد الأسئلة">
-                <path d="M24 8C16.8 8 11 13.2 11 19.6C11 23.3 13 26.6 16.2 28.7V37L23.2 32.3C23.5 32.3 23.7 32.3 24 32.3C31.2 32.3 37 27.1 37 20.7C37 13.2 31.2 8 24 8Z" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M21 17.5C21 15.7 22.3 14.5 24.2 14.5C26 14.5 27.3 15.6 27.3 17.3C27.3 19.4 24.6 20.2 24.6 22.6" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="24.6" cy="26.5" r="1.6" fill="#fbbf24"/>
-              </svg>
+          <div id="timeline-content" class="hidden mt-8 border-r-2 border-turquoise-500/30 pr-6 space-y-6">
+            <div class="relative">
+              <span class="absolute -right-[31px] top-1 w-4 h-4 rounded-full bg-gold-500 ring-4 ring-gold-500/20"></span>
+              <div class="text-xs font-bold text-gold-400">2024</div>
+              <div class="font-bold text-base" data-i18n="tl_2024">جائزة التفوق العلمي — جامعة قنا</div>
             </div>
-            <div>
-              <span class="text-[11px] font-extrabold text-gold-400">الوكيل الثاني • صفحة مستقلة</span>
-              <h2 class="text-xl font-black mt-0.5">وكيل توليد الأسئلة الذكي</h2>
-              <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
-                يرفع المعلم محتوى أي مقرر (ملف أو نص) ويحدد نوع الأسئلة وعددها ليقوم الوكيل بتوليد بنك أسئلة منظم مع نموذج إجابة.
-              </p>
+            <div class="relative">
+              <span class="absolute -right-[31px] top-1 w-4 h-4 rounded-full bg-turquoise-500 ring-4 ring-turquoise-500/20"></span>
+              <div class="text-xs font-bold text-turquoise-400">2023</div>
+              <div class="font-bold text-base" data-i18n="tl_2023">جائزة أفضل عمل جماعي — جامعة جنوب الوادي</div>
             </div>
-          </div>
-          <button onclick="navigateTo('agent2')" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 text-petrol-950 font-extrabold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
-            <span>دخول صفحة الوكيل الثاني</span>
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          </button>
-        </article>
-
-        <!-- Agent 3 -->
-        <article class="glass rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-emerald-400/60 transition">
-          <div class="flex items-start gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-800 flex items-center justify-center shadow-lg shrink-0 ring-1 ring-white/20">
-              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" aria-label="أيقونة وكيل الأنشطة التعليمية">
-                <circle cx="16" cy="17" r="6" stroke="#ffffff" stroke-width="2.5"/>
-                <circle cx="32" cy="31" r="6" stroke="#fde68a" stroke-width="2.5"/>
-                <path d="M22 17H28C30.2 17 32 18.8 32 21V25M26 31H20C17.8 31 16 29.2 16 27V23" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M35 12L36.5 15.5L40 17L36.5 18.5L35 22L33.5 18.5L30 17L33.5 15.5L35 12Z" fill="#fbbf24"/>
-              </svg>
+            <div class="relative">
+              <span class="absolute -right-[31px] top-1 w-4 h-4 rounded-full bg-gold-500 ring-4 ring-gold-500/20"></span>
+              <div class="text-xs font-bold text-gold-400">2020</div>
+              <div class="font-bold text-base" data-i18n="tl_2020">جائزة خليفة التربوية في البحوث التربوية على مستوى الوطن العربي</div>
             </div>
-            <div>
-              <span class="text-[11px] font-extrabold text-emerald-400">الوكيل الثالث • صفحة مستقلة</span>
-              <h2 class="text-xl font-black mt-0.5">وكيل توليد الأنشطة التعليمية</h2>
-              <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
-                يرفع المعلم محتوى المقرر ليولّد الوكيل أنشطة صفية، تعاونية، ومختبرية تطبيقية مع معايير تقويم واضحة.
-              </p>
+            <div class="relative">
+              <span class="absolute -right-[31px] top-1 w-4 h-4 rounded-full bg-turquoise-500 ring-4 ring-turquoise-500/20"></span>
+              <div class="text-xs font-bold text-turquoise-400">2016</div>
+              <div class="font-bold text-base" data-i18n="tl_2016">جائزة أفضل مؤلف كتاب — وجائزة تحقيق أعلى الجوائز الدولية وتأسيس منصة KAUx بجامعة الملك عبدالعزيز</div>
             </div>
-          </div>
-          <button onclick="navigateTo('agent3')" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-600 text-petrol-950 font-extrabold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
-            <span>دخول صفحة الوكيل الثالث</span>
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          </button>
-        </article>
-
-        <!-- Agent 4 -->
-        <article class="glass rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-purple-400/60 transition">
-          <div class="flex items-start gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-800 flex items-center justify-center shadow-lg shrink-0 ring-1 ring-white/20">
-              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" aria-label="أيقونة وكيل الوسائط والعروض">
-                <rect x="7" y="10" width="34" height="23" rx="4" stroke="#ffffff" stroke-width="2.5"/>
-                <path d="M21 16.5L29.5 21.5L21 26.5V16.5Z" fill="#fbbf24"/>
-                <path d="M24 33V40M16 40H32" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
+            <div class="relative">
+              <span class="absolute -right-[31px] top-1 w-4 h-4 rounded-full bg-gold-500 ring-4 ring-gold-500/20"></span>
+              <div class="text-xs font-bold text-gold-400">2014</div>
+              <div class="font-bold text-base" data-i18n="tl_2014">جائزة الشيخ حمدان بن راشد آل مكتوم للأداء التعليمي المتميز (أفضل بحث تربوي عربي)</div>
             </div>
-            <div>
-              <span class="text-[11px] font-extrabold text-purple-400">الوكيل الرابع • صفحة مستقلة</span>
-              <h2 class="text-xl font-black mt-0.5">وكيل الوسائط والعروض التقديمية</h2>
-              <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
-                يرفع المعلم محتوى المقرر ليولّد الوكيل عروضاً تقديمية (شرائح وملاحظات متحدث) وسيناريوهات وسائط متعددة وإنفوجرافيك.
-              </p>
-            </div>
-          </div>
-          <button onclick="navigateTo('agent4')" class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-extrabold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
-            <span>دخول صفحة الوكيل الرابع</span>
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          </button>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== AGENT 1 INDEPENDENT PAGE ==================== -->
-    <section id="page-agent1" class="page-panel">
-      <div class="glass rounded-3xl p-6 sm:p-8 border-t-4 border-turquoise-400">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--border)] mb-6">
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-800 flex items-center justify-center shadow-lg shrink-0">
-              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
-                <rect x="9" y="7" width="30" height="34" rx="5" stroke="#ffffff" stroke-width="2.6"/>
-                <path d="M15 15H33M15 22H29M15 29H24" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="33" cy="34" r="7" fill="#041219" stroke="#2dd4bf" stroke-width="2.2"/>
-                <path d="M30.5 34L32.3 35.8L36 32" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div>
-              <span class="text-xs font-extrabold text-turquoise-400">صفحة الوكيل 1 • المرحلة الإعدادية</span>
-              <h1 class="text-2xl sm:text-3xl font-black">وكيل إنشاء خطة درس — تكنولوجيا المعلومات</h1>
-            </div>
-          </div>
-          <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl glass text-xs font-bold hover:border-turquoise-400 transition no-print">← العودة للمنصة</button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 space-y-4 no-print">
-            <label class="block text-xs font-extrabold">الصف الدراسي
-              <select id="a1-grade" class="mt-1.5 w-full p-3 rounded-xl glass text-sm">
-                <option>الأول الإعدادي</option>
-                <option>الثاني الإعدادي</option>
-                <option>الثالث الإعدادي</option>
-              </select>
-            </label>
-            <label class="block text-xs font-extrabold">عنوان الدرس (من كتاب تكنولوجيا المعلومات)
-              <input id="a1-lesson" type="text" placeholder="مثال: الشبكات وأمن المعلومات" class="mt-1.5 w-full p-3 rounded-xl glass text-sm" />
-            </label>
-            <label class="block text-xs font-extrabold">مدة الحصة (دقيقة)
-              <input id="a1-duration" type="number" value="45" min="20" max="120" class="mt-1.5 w-full p-3 rounded-xl glass text-sm" />
-            </label>
-            <label class="block text-xs font-extrabold">ملاحظات إضافية للمعلم (اختياري)
-              <textarea id="a1-notes" rows="3" placeholder="مثال: التركيز على أمثلة عملية داخل معمل الحاسب..." class="mt-1.5 w-full p-3 rounded-xl glass text-sm"></textarea>
-            </label>
-            <button onclick="genAgent1()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-turquoise-500 to-teal-600 text-petrol-950 font-black text-sm hover:opacity-95 transition">إنشاء خطة الدرس</button>
-          </div>
-          <div class="lg:col-span-7 flex flex-col glass rounded-2xl p-5 min-h-[360px]">
-            <div class="flex items-center justify-between gap-2 mb-3 no-print">
-              <span class="text-xs font-extrabold text-turquoise-400">خطة الدرس الجاهزة</span>
-              <div class="flex gap-2">
-                <button onclick="copyEl('a1-out')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-turquoise-400">نسخ</button>
-                <button onclick="downloadTxt('a1-out', 'lesson-plan.txt')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-turquoise-400">تنزيل TXT</button>
-                <button onclick="window.print()" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-gold-400">طباعة</button>
-              </div>
-            </div>
-            <pre id="a1-out" class="flex-1 whitespace-pre-wrap font-cairo text-sm leading-relaxed">أدخل بيانات الدرس واضغط «إنشاء خطة الدرس» لتوليد خطة متكاملة.</pre>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== AGENT 2 INDEPENDENT PAGE ==================== -->
-    <section id="page-agent2" class="page-panel">
-      <div class="glass rounded-3xl p-6 sm:p-8 border-t-4 border-gold-400">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--border)] mb-6">
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-lg shrink-0">
-              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
-                <path d="M24 8C16.8 8 11 13.2 11 19.6C11 23.3 13 26.6 16.2 28.7V37L23.2 32.3C23.5 32.3 23.7 32.3 24 32.3C31.2 32.3 37 27.1 37 20.7C37 13.2 31.2 8 24 8Z" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M21 17.5C21 15.7 22.3 14.5 24.2 14.5C26 14.5 27.3 15.6 27.3 17.3C27.3 19.4 24.6 20.2 24.6 22.6" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="24.6" cy="26.5" r="1.6" fill="#fbbf24"/>
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border-color)] bg-[var(--bg-card)] pt-12 pb-8 px-4 text-center text-sm">
+      <div class="max-w-6xl mx-auto flex flex-col items-center gap-6">
+        <a href="https://profakram-cv.vercel.app/" target="_blank" rel="noopener" class="group flex flex-col items-center gap-3">
+          <div class="relative w-24 h-24 rounded-[28px] bg-gradient-to-br from-[#20c9a6] via-[#0ea591] to-[#086d68] flex items-center justify-center shadow-[0_18px_38px_-10px_rgba(16,185,129,0.5)] ring-1 ring-white/25 group-hover:scale-105 group-hover:shadow-[0_22px_48px_-8px_rgba(212,175,55,0.42)] transition duration-300">
+            <span class="absolute -top-1.5 -left-1.5 w-6 h-6 rounded-full bg-gradient-to-br from-amber-300 to-gold-500 border-2 border-petrol-950 flex items-center justify-center shadow-md">
+              <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 text-petrol-950" fill="none">
+                <path d="M8 2.5L9.7 6.1L13.6 6.6L10.8 9.3L11.5 13.2L8 11.3L4.5 13.2L5.2 9.3L2.4 6.6L6.3 6.1L8 2.5Z" fill="currentColor"/>
               </svg>
-            </div>
-            <div>
-              <span class="text-xs font-extrabold text-gold-400">صفحة الوكيل 2 • أي مقرر دراسي</span>
-              <h1 class="text-2xl sm:text-3xl font-black">وكيل توليد الأسئلة الذكي</h1>
-            </div>
-          </div>
-          <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl glass text-xs font-bold hover:border-gold-400 transition no-print">← العودة للمنصة</button>
-        </div>
+            </span>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 space-y-4 no-print">
-            <label class="block text-xs font-extrabold">رفع ملف محتوى المقرر (TXT / MD / CSV)
-              <input type="file" accept=".txt,.md,.csv" onchange="loadFileInto('a2-content', this)" class="mt-1.5 w-full text-xs text-[var(--muted)]" />
-            </label>
-            <label class="block text-xs font-extrabold">محتوى المقرر
-              <textarea id="a2-content" rows="5" placeholder="الصق محتوى المقرر هنا أو ارفع ملفاً..." class="mt-1.5 w-full p-3 rounded-xl glass text-sm"></textarea>
-            </label>
-            <div class="grid grid-cols-2 gap-3">
-              <label class="block text-xs font-extrabold">نوع الأسئلة
-                <select id="a2-type" class="mt-1.5 w-full p-3 rounded-xl glass text-sm">
-                  <option>اختيار من متعدد</option>
-                  <option>صح وخطأ</option>
-                  <option>مقالية وتحليلية</option>
-                  <option>متنوعة</option>
-                </select>
-              </label>
-              <label class="block text-xs font-extrabold">عدد الأسئلة
-                <input id="a2-count" type="number" value="6" min="1" max="40" class="mt-1.5 w-full p-3 rounded-xl glass text-sm" />
-              </label>
-            </div>
-            <button onclick="genAgent2()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 text-petrol-950 font-black text-sm hover:opacity-95 transition">توليد الأسئلة</button>
+            <svg viewBox="0 0 96 96" class="w-16 h-16 drop-shadow-[0_4px_10px_rgba(4,18,25,0.32)]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار روافد RAWAFED">
+              <defs>
+                <linearGradient id="rw-tile-white" x1="20" y1="14" x2="76" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#e6fffb" />
+                </linearGradient>
+                <linearGradient id="rw-tile-gold" x1="24" y1="74" x2="74" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#fef3c7" />
+                </linearGradient>
+              </defs>
+              <path d="M48 14C61 14 72 20 75 26V50C75 68 62 79 48 84C34 79 21 68 21 50V26C24 20 35 14 48 14Z"
+                    stroke="url(#rw-tile-white)" stroke-width="6.5" stroke-linejoin="round" fill="#041219" fill-opacity="0.16" />
+              <path d="M32 35C39 36 44 43 48 53" stroke="url(#rw-tile-white)" stroke-width="5.2" stroke-linecap="round" />
+              <path d="M64 35C57 36 52 43 48 53" stroke="url(#rw-tile-white)" stroke-width="5.2" stroke-linecap="round" />
+              <path d="M48 67V31" stroke="url(#rw-tile-gold)" stroke-width="5.4" stroke-linecap="round" />
+              <path d="M40 39L48 30L56 39" stroke="url(#rw-tile-gold)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="32" cy="35" r="3.4" fill="#ffffff" />
+              <circle cx="64" cy="35" r="3.4" fill="#ffffff" />
+            </svg>
           </div>
-          <div class="lg:col-span-7 flex flex-col glass rounded-2xl p-5 min-h-[360px]">
-            <div class="flex items-center justify-between gap-2 mb-3 no-print">
-              <span class="text-xs font-extrabold text-gold-400">الأسئلة المولّدة</span>
-              <div class="flex gap-2">
-                <button onclick="copyEl('a2-out')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-gold-400">نسخ</button>
-                <button onclick="downloadTxt('a2-out', 'questions-bank.txt')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-gold-400">تنزيل TXT</button>
-              </div>
-            </div>
-            <pre id="a2-out" class="flex-1 whitespace-pre-wrap font-cairo text-sm leading-relaxed">ارفع محتوى المقرر وحدد النوع والعدد ثم اضغط «توليد الأسئلة».</pre>
+          <div>
+            <div class="font-black text-lg tracking-wide gradient-text" data-i18n="nav_title">روافد RAWAFED</div>
+            <div class="text-[11px] font-bold tracking-widest text-gold-500/90 uppercase" data-i18n="ecosystem_tag">SMART ECOSYSTEM</div>
+          </div>
+        </a>
+
+        <div class="w-full pt-6 border-t border-[var(--border-color)] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+            <span>© <span id="year"></span> روافد RAWAFED —</span>
+            <a href="https://profakram-cv.vercel.app/" target="_blank" rel="noopener" class="font-bold text-turquoise-500 hover:text-gold-400 transition" data-i18n="prof_name">
+              الأستاذ الدكتور / أكرم فتحى مصطفى
+            </a>
+          </div>
+          <div class="text-xs text-[var(--text-muted)]" data-i18n="prof_role">
+            أستاذ تكنولوجيا التعليم - كلية التربية النوعية - جامعة قنا
           </div>
         </div>
       </div>
-    </section>
+    </footer>
+  </div>
 
-    <!-- ==================== AGENT 3 INDEPENDENT PAGE ==================== -->
-    <section id="page-agent3" class="page-panel">
-      <div class="glass rounded-3xl p-6 sm:p-8 border-t-4 border-emerald-400">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--border)] mb-6">
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-800 flex items-center justify-center shadow-lg shrink-0">
-              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
-                <circle cx="16" cy="17" r="6" stroke="#ffffff" stroke-width="2.5"/>
-                <circle cx="32" cy="31" r="6" stroke="#fde68a" stroke-width="2.5"/>
-                <path d="M22 17H28C30.2 17 32 18.8 32 21V25M26 31H20C17.8 31 16 29.2 16 27V23" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M35 12L36.5 15.5L40 17L36.5 18.5L35 22L33.5 18.5L30 17L33.5 15.5L35 12Z" fill="#fbbf24"/>
-              </svg>
-            </div>
-            <div>
-              <span class="text-xs font-extrabold text-emerald-400">صفحة الوكيل 3 • تصميم التعلّم النشط</span>
-              <h1 class="text-2xl sm:text-3xl font-black">وكيل توليد الأنشطة التعليمية</h1>
-            </div>
-          </div>
-          <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl glass text-xs font-bold hover:border-emerald-400 transition no-print">← العودة للمنصة</button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 space-y-4 no-print">
-            <label class="block text-xs font-extrabold">رفع ملف محتوى المقرر (TXT / MD / CSV)
-              <input type="file" accept=".txt,.md,.csv" onchange="loadFileInto('a3-content', this)" class="mt-1.5 w-full text-xs text-[var(--muted)]" />
-            </label>
-            <label class="block text-xs font-extrabold">محتوى المقرر
-              <textarea id="a3-content" rows="6" placeholder="الصق محتوى المقرر لتوليد أنشطة تعليمية..." class="mt-1.5 w-full p-3 rounded-xl glass text-sm"></textarea>
-            </label>
-            <label class="block text-xs font-extrabold">نوع الأنشطة المطلوبة
-              <select id="a3-mode" class="mt-1.5 w-full p-3 rounded-xl glass text-sm">
-                <option>أنشطة تعاونية ومجموعات</option>
-                <option>أنشطة مختبرية وعملية</option>
-                <option>مشاريع وحل مشكلات</option>
-              </select>
-            </label>
-            <button onclick="genAgent3()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-600 text-petrol-950 font-black text-sm hover:opacity-95 transition">توليد الأنشطة التعليمية</button>
-          </div>
-          <div class="lg:col-span-7 flex flex-col glass rounded-2xl p-5 min-h-[360px]">
-            <div class="flex items-center justify-between gap-2 mb-3 no-print">
-              <span class="text-xs font-extrabold text-emerald-400">الأنشطة التعليمية المقترحة</span>
-              <div class="flex gap-2">
-                <button onclick="copyEl('a3-out')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-emerald-400">نسخ</button>
-                <button onclick="downloadTxt('a3-out', 'learning-activities.txt')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-emerald-400">تنزيل TXT</button>
-              </div>
-            </div>
-            <pre id="a3-out" class="flex-1 whitespace-pre-wrap font-cairo text-sm leading-relaxed">ارفع محتوى المقرر واضغط «توليد الأنشطة التعليمية».</pre>
-          </div>
-        </div>
+  <!-- Floating Smart Guide Widget -->
+  <div class="fixed bottom-6 left-6 z-40">
+    <div id="guide-panel" class="hidden mb-3 w-72 glass-card rounded-2xl p-4 shadow-2xl border border-turquoise-500/30">
+      <div class="flex items-center justify-between mb-3">
+        <span class="font-bold text-sm flex items-center gap-1.5 text-turquoise-400">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span data-i18n="guide_title">مساعد التوجيه الذكي</span>
+        </span>
+        <button id="guide-close" class="text-[var(--text-muted)] hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-    </section>
-
-    <!-- ==================== AGENT 4 INDEPENDENT PAGE ==================== -->
-    <section id="page-agent4" class="page-panel">
-      <div class="glass rounded-3xl p-6 sm:p-8 border-t-4 border-purple-400">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--border)] mb-6">
-          <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-800 flex items-center justify-center shadow-lg shrink-0">
-              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
-                <rect x="7" y="10" width="34" height="23" rx="4" stroke="#ffffff" stroke-width="2.5"/>
-                <path d="M21 16.5L29.5 21.5L21 26.5V16.5Z" fill="#fbbf24"/>
-                <path d="M24 33V40M16 40H32" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <span class="text-xs font-extrabold text-purple-400">صفحة الوكيل 4 • الإنتاج البصري</span>
-              <h1 class="text-2xl sm:text-3xl font-black">وكيل توليد الوسائط والعروض التقديمية</h1>
-            </div>
-          </div>
-          <button onclick="navigateTo('home')" class="px-4 py-2 rounded-xl glass text-xs font-bold hover:border-purple-400 transition no-print">← العودة للمنصة</button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 space-y-4 no-print">
-            <label class="block text-xs font-extrabold">رفع ملف محتوى المقرر (TXT / MD / CSV)
-              <input type="file" accept=".txt,.md,.csv" onchange="loadFileInto('a4-content', this)" class="mt-1.5 w-full text-xs text-[var(--muted)]" />
-            </label>
-            <label class="block text-xs font-extrabold">محتوى المقرر
-              <textarea id="a4-content" rows="6" placeholder="الصق محتوى المقرر لبناء شرائح العرض والوسائط..." class="mt-1.5 w-full p-3 rounded-xl glass text-sm"></textarea>
-            </label>
-            <label class="block text-xs font-extrabold">نوع الوسائط / العرض
-              <select id="a4-type" class="mt-1.5 w-full p-3 rounded-xl glass text-sm">
-                <option>عرض تقديمي (شرائح + ملاحظات متحدث)</option>
-                <option>سيناريو إنفوجرافيك وفيديو تعليمي</option>
-                <option>حقيبة وسائط متعددة متكاملة</option>
-              </select>
-            </label>
-            <button onclick="genAgent4()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-black text-sm hover:opacity-95 transition">توليد الوسائط والعروض</button>
-          </div>
-          <div class="lg:col-span-7 flex flex-col glass rounded-2xl p-5 min-h-[360px]">
-            <div class="flex items-center justify-between gap-2 mb-3 no-print">
-              <span class="text-xs font-extrabold text-purple-400">مخطط العرض والوسائط</span>
-              <div class="flex gap-2">
-                <button onclick="copyEl('a4-out')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-purple-400">نسخ</button>
-                <button onclick="downloadTxt('a4-out', 'media-presentation.txt')" class="px-3 py-1.5 rounded-lg glass text-xs font-bold hover:border-purple-400">تنزيل TXT</button>
-              </div>
-            </div>
-            <pre id="a4-out" class="flex-1 whitespace-pre-wrap font-cairo text-sm leading-relaxed">ارفع محتوى المقرر واضغط «توليد الوسائط والعروض».</pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-[var(--border)] glass mt-16 py-8 px-4 text-center text-xs text-[var(--muted)] no-print">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div>منصة <strong>الوكلاء الأذكياء</strong> — منظومة روافد RAWAFED</div>
-      <div>الأستاذ الدكتور / أكرم فتحى مصطفى • أستاذ تكنولوجيا التعليم — كلية التربية النوعية — جامعة قنا</div>
+      <p class="text-xs text-[var(--text-muted)] mb-3" data-i18n="guide_q">ما دورك؟ سأرشدك للرافد الأنسب</p>
+      <div id="guide-body" class="space-y-2 text-xs font-semibold"></div>
     </div>
-  </footer>
+    <button id="guide-toggle" aria-label="Smart Guide" class="w-14 h-14 rounded-full bg-gradient-to-br from-turquoise-500 to-petrol-800 border border-gold-400/50 text-white shadow-xl shadow-turquoise-500/30 flex items-center justify-center hover:scale-105 transition" title="Smart Guide">
+      <i data-lucide="bot" class="w-7 h-7 text-gold-400"></i>
+    </button>
+  </div>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 left-6 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold shadow-xl no-print">
+  <!-- QR Code Modal -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl border border-gold-500/30">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="qr-title" class="font-bold text-lg"></h3>
+        <button onclick="closeModal('qr-modal')" class="p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="bg-white p-4 rounded-2xl inline-block mb-4">
+        <img id="qr-img" src="" alt="QR Code" class="w-48 h-48 mx-auto" />
+      </div>
+      <p id="qr-url" class="text-xs text-[var(--text-muted)] break-all mb-4 font-mono"></p>
+      <button onclick="copyText(document.getElementById('qr-url').textContent)" class="w-full py-2.5 rounded-xl bg-turquoise-500 text-petrol-950 font-bold text-sm hover:bg-turquoise-400 transition" data-i18n="btn_copy">نسخ الرابط</button>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div id="cmd-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-turquoise-400/30">
+      <div class="flex items-center gap-3 p-4 border-b border-[var(--border-color)]">
+        <i data-lucide="search" class="w-5 h-5 text-turquoise-400"></i>
+        <input id="cmd-input" type="text" placeholder="اكتب اسم المنصة أو الأمر..." class="flex-1 bg-transparent focus:outline-none text-sm" />
+        <button onclick="closeModal('cmd-modal')" class="text-xs px-2 py-1 rounded bg-white/10">ESC</button>
+      </div>
+      <div id="cmd-results" class="p-2 max-h-72 overflow-y-auto space-y-1"></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold shadow-xl">
     <i data-lucide="check-circle" class="w-4 h-4"></i>
-    <span id="toast-text">تم النسخ بنجاح</span>
+    <span id="toast-msg">تم نسخ الرابط بنجاح!</span>
   </div>
 
   <script>
-    const pages = ['home', 'agent1', 'agent2', 'agent3', 'agent4'];
-    function navigateTo(page) {
-      if (!pages.includes(page)) page = 'home';
-      pages.forEach(p => {
-        document.getElementById('page-' + p).classList.toggle('active', p === page);
+    // Platform Data (Exact Order Requested)
+    const platformsData = [
+      {
+        id: '01',
+        url: 'https://profakram3.vercel.app/',
+        icon: 'shield-check',
+        color: 'from-turquoise-500 to-teal-700',
+        catKey: 'cat_eval',
+        title: { ar: 'منصة تقييم', en: 'TAQYEEM Platform', fr: 'Plateforme TAQYEEM' },
+        cat: { ar: 'التعليم التفاعلي', en: 'Interactive Learning', fr: 'Apprentissage interactif' },
+        desc: {
+          ar: 'منظومة متقدمة للاختبارات الإلكترونية الآمنة متعددة البوابات والتقويم الذكي، مصممة لضمان النزاهة وجودة المخرجات التعليمية.',
+          en: 'Advanced multi-portal secure electronic examination and smart assessment system ensuring academic integrity and quality.',
+          fr: 'Système avancé d’examens électroniques sécurisés multi-portails et d’évaluation intelligente garantissant l’intégrité académique.'
+        }
+      },
+      {
+        id: '02',
+        url: 'https://prof-akram2.vercel.app/',
+        icon: 'mic',
+        color: 'from-cyan-500 to-petrol-700',
+        catKey: 'cat_oral',
+        title: { ar: 'منصة شفوى', en: 'SHAFAWI Platform', fr: 'Plateforme SHAFAWI' },
+        cat: { ar: 'تكنولوجيا التعليم', en: 'Educational Tech', fr: 'Technologie éducative' },
+        desc: {
+          ar: 'بيئة مبتكرة للاختبارات الشفهية الإلكترونية غير المتزامنة لتسجيل وتقييم الإجابات الصوتية للطلاب بمرونة ودقة عالية.',
+          en: 'Innovative asynchronous electronic oral examination environment for recording and evaluating student audio responses.',
+          fr: 'Environnement innovant d’examens oraux asynchrones pour enregistrer et évaluer les réponses audio des étudiants.'
+        }
+      },
+      {
+        id: '03',
+        url: 'https://course-effect.vercel.app/',
+        icon: 'bar-chart-3',
+        color: 'from-emerald-500 to-teal-800',
+        catKey: 'cat_impact',
+        title: { ar: 'منصة قياس الأثر', en: 'Impact Measurement Platform', fr: 'Plateforme de mesure d’impact' },
+        cat: { ar: 'الجودة والقياس', en: 'Quality & Metrics', fr: 'Qualité et indicateurs' },
+        desc: {
+          ar: 'منصة تحليلية متخصصة في قياس الأثر التعليمي وتقييم فاعلية المقررات والبرامج الأكاديمية وفق مؤشرات أداء دقيقة.',
+          en: 'Specialized analytical platform for measuring learning impact and evaluating course effectiveness using accurate KPIs.',
+          fr: 'Plateforme analytique dédiée à la mesure de l’impact pédagogique et de l’efficacité des programmes selon des KPI précis.'
+        }
+      },
+      {
+        id: '04',
+        url: 'https://profakram-aiagent.vercel.app/',
+        icon: 'bot',
+        color: 'from-purple-500 to-indigo-800',
+        catKey: 'cat_agents',
+        title: { ar: 'الوكلاء الأذكياء', en: 'Smart Agents Hub', fr: 'Hub des agents IA' },
+        cat: { ar: 'الذكاء الاصطناعي', en: 'AI Agents', fr: 'Intelligence artificielle' },
+        desc: {
+          ar: 'منصة مستقلة تضم 4 وكلاء أذكياء: خطط دروس المرحلة الإعدادية (تكنولوجيا المعلومات)، توليد الأسئلة، الأنشطة التعليمية، والوسائط والعروض التقديمية.',
+          en: 'Standalone hub with 4 AI agents: prep-stage IT lesson plans, question generation, learning activities, and media/presentations.',
+          fr: 'Plateforme autonome réunissant 4 agents IA : plans de cours TIC, génération de questions, activités et supports visuels.'
+        }
+      },
+      {
+        id: '05',
+        url: 'https://profakram-cv.vercel.app/',
+        icon: 'user-check',
+        color: 'from-gold-500 to-amber-700',
+        catKey: 'cat_founder',
+        title: { ar: 'مؤسس المنصة', en: 'Platform Founder', fr: 'Fondateur de la plateforme' },
+        cat: { ar: 'السيرة والإنجازات', en: 'Biography & Awards', fr: 'Biographie et distinctions' },
+        desc: {
+          ar: 'توثيق شامل للمسيرة العلمية والأكاديمية للأستاذ الدكتور أكرم فتحى مصطفى: الإنتاج البحثي، المؤلفات، والجوائز الدولية.',
+          en: 'Comprehensive documentation of Prof. Akram Fathy Mostafa’s academic journey, peer-reviewed research, books, and awards.',
+          fr: 'Documentation complète du parcours académique du Pr Akram Fathy Mostafa : publications, ouvrages et prix internationaux.'
+        }
+      }
+    ];
+
+    const i18n = {
+      ar: {
+        nav_title: 'روافد RAWAFED',
+        nav_sub: 'الأستاذ الدكتور / أكرم فتحى مصطفى',
+        ecosystem_tag: 'SMART ECOSYSTEM',
+        search_short: 'بحث سريع',
+        search_placeholder: 'ابحث عن رافد...',
+        hero_badge: 'منصات متعددة.. رؤية واحدة.',
+        hero_title: 'روافد RAWAFED',
+        prof_name: 'الأستاذ الدكتور / أكرم فتحى مصطفى',
+        prof_role: 'أستاذ تكنولوجيا التعليم - كلية التربية النوعية - جامعة قنا',
+        hero_desc: 'منظومة رقمية متكاملة تجمع أدوات التقويم والتقييم والتحليل والمعرفة في بيئة واحدة.',
+        hero_cta: 'استكشف الروافد',
+        hero_cv: 'مؤسس المنصة',
+        platforms_title: 'روافد المنظومة',
+        platforms_sub: 'خمس بوابات رقمية مستقلة تعمل بتكامل لدعم العملية التعليمية والبحثية',
+        timeline_title: 'محطات وإنجازات وأوسمة',
+        timeline_sub: 'اضغط لاستعراض أبرز الجوائز الدولية والمحلية في المسيرة الأكاديمية',
+        tl_2024: 'جائزة التفوق العلمي — جامعة قنا',
+        tl_2023: 'جائزة أفضل عمل جماعي — جامعة جنوب الوادي',
+        tl_2020: 'جائزة خليفة التربوية في البحوث التربوية على مستوى الوطن العربي',
+        tl_2016: 'جائزة أفضل مؤلف كتاب — وجائزة تحقيق أعلى الجوائز الدولية وتأسيس منصة KAUx بجامعة الملك عبدالعزيز',
+        tl_2014: 'جائزة الشيخ حمدان بن راشد آل مكتوم للأداء التعليمي المتميز (أفضل بحث تربوي عربي)',
+        guide_title: 'مساعد التوجيه الذكي',
+        mission_label: 'رسالة المنصة',
+        mission_text: 'تمكين التعليم والبحث العلمي عبر منظومة رقمية ذكية وموثوقة تجمع بين عدالة التقويم، وعمق التحليل، وابتكار الوكلاء الأذكياء لخدمة الطلاب والباحثين والمؤسسات الأكاديمية.',
+        btn_enter: 'دخول المنصة',
+        btn_copy: 'نسخ الرابط',
+        all: 'الكل',
+        copied: 'تم نسخ الرابط بنجاح!',
+        a11y_btn: 'إتاحة الوصول',
+        a11y_title: 'إمكانية الوصول',
+        a11y_font_size: 'حجم الخط',
+        a11y_smaller: 'تصغير A-',
+        a11y_reset: 'افتراضي',
+        a11y_larger: 'تكبير A+',
+        a11y_contrast: 'تباين عالٍ',
+        a11y_motion: 'تقليل الحركة',
+        a11y_spacing: 'تباعد مريح للقراءة'
+      },
+      en: {
+        nav_title: 'RAWAFED',
+        nav_sub: 'Prof. Dr. Akram Fathy Mostafa',
+        ecosystem_tag: 'SMART ECOSYSTEM',
+        search_short: 'Quick Search',
+        search_placeholder: 'Search platforms...',
+        hero_badge: 'Multiple Platforms.. One Vision.',
+        hero_title: 'RAWAFED',
+        prof_name: 'Prof. Dr. Akram Fathy Mostafa',
+        prof_role: 'Professor of Educational Technology - Faculty of Specific Education - Qena University',
+        hero_desc: 'An integrated digital ecosystem bringing together assessment, evaluation, analysis, and knowledge tools in one environment.',
+        hero_cta: 'Explore RAWAFED',
+        hero_cv: 'Platform Founder',
+        platforms_title: 'Ecosystem Platforms',
+        platforms_sub: 'Five independent digital portals working harmoniously for education & research',
+        timeline_title: 'Milestones & Awards',
+        timeline_sub: 'Click to explore key international and local awards',
+        tl_2024: 'Scientific Excellence Award — Qena University',
+        tl_2023: 'Best Teamwork Award — South Valley University',
+        tl_2020: 'Khalifa Award for Education in Educational Research (Arab World)',
+        tl_2016: 'Best Book Author Award & Highest International Awards — Founder of KAUx at KAU',
+        tl_2014: 'Sheikh Hamdan Bin Rashid Al Maktoum Award (Best Educational Research in Arab World)',
+        guide_title: 'Smart Guide Assistant',
+        mission_label: 'Platform Mission',
+        mission_text: 'Empowering education and scientific research through a smart, reliable digital ecosystem that unites fair assessment, deep analytics, and AI agent innovation for students, researchers, and academic institutions.',
+        btn_enter: 'Open Platform',
+        btn_copy: 'Copy Link',
+        all: 'All',
+        copied: 'Link copied to clipboard!',
+        a11y_btn: 'Accessibility',
+        a11y_title: 'Accessibility Options',
+        a11y_font_size: 'Font Size',
+        a11y_smaller: 'Smaller A-',
+        a11y_reset: 'Reset',
+        a11y_larger: 'Larger A+',
+        a11y_contrast: 'High Contrast',
+        a11y_motion: 'Reduce Motion',
+        a11y_spacing: 'Reading Spacing'
+      },
+      fr: {
+        nav_title: 'RAWAFED',
+        nav_sub: 'Pr. Dr. Akram Fathy Mostafa',
+        ecosystem_tag: 'SMART ECOSYSTEM',
+        search_short: 'Recherche',
+        search_placeholder: 'Rechercher une plateforme...',
+        hero_badge: 'Plusieurs plateformes.. Une vision.',
+        hero_title: 'RAWAFED',
+        prof_name: 'Pr. Dr. Akram Fathy Mostafa',
+        prof_role: 'Professeur de technologie éducative - Faculté d’éducation spécifique - Université de Qena',
+        hero_desc: 'Un écosystème numérique intégré réunissant l’évaluation, l’analyse et les connaissances dans un seul environnement.',
+        hero_cta: 'Explorer RAWAFED',
+        hero_cv: 'Fondateur',
+        platforms_title: 'Plateformes de l’écosystème',
+        platforms_sub: 'Cinq portails numériques indépendants au service de l’éducation et de la recherche',
+        timeline_title: 'Étapes et distinctions',
+        timeline_sub: 'Cliquez pour découvrir les principaux prix internationaux et locaux',
+        tl_2024: 'Prix d’excellence scientifique — Université de Qena',
+        tl_2023: 'Prix du meilleur travail d’équipe — Université de South Valley',
+        tl_2020: 'Prix Khalifa pour l’éducation en recherche éducative (Monde arabe)',
+        tl_2016: 'Prix du meilleur auteur & distinctions internationales — Fondateur de KAUx à KAU',
+        tl_2014: 'Prix Sheikh Hamdan Bin Rashid Al Maktoum (Meilleure recherche éducative arabe)',
+        guide_title: 'Assistant d’orientation',
+        a11y_btn: 'Accessibilité',
+        a11y_title: 'Options d’accessibilité',
+        a11y_font_size: 'Taille du texte',
+        a11y_smaller: 'Réduire A-',
+        a11y_reset: 'Défaut',
+        a11y_larger: 'Agrandir A+',
+        a11y_contrast: 'Contraste élevé',
+        a11y_motion: 'Réduire les animations',
+        a11y_spacing: 'Espacement confortable',
+        btn_enter: 'Ouvrir',
+        btn_copy: 'Copier le lien',
+        all: 'Tout',
+        copied: 'Lien copié !',
+        guide_q: 'Quel est votre rôle ? Je vous guiderai',
+        back: 'Retour',
+        empty: 'Aucune plateforme correspondante',
+        st_checking: 'Vérification',
+        st_online: 'En ligne',
+        st_offline: 'Indisponible',
+        fav_add: 'Ajouter aux favoris',
+        fav_remove: 'Retirer des favoris',
+        cmd_theme: 'Mode sombre / clair',
+        cmd_lang: 'Changer de langue'
+      }
+    };
+
+    let currentLang = 'ar';
+    let currentView = 'list';
+    let activeFilter = 'all';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function renderFilters() {
+      const container = document.getElementById('filters');
+      const cats = [
+        { key: 'all', label: i18n[currentLang].all },
+        ...platformsData.map(p => ({ key: p.catKey, label: p.cat[currentLang] }))
+      ];
+      container.innerHTML = cats.map(c => `
+        <button onclick="setFilter('${c.key}')"
+          class="px-4 py-1.5 rounded-full text-xs font-bold border transition ${activeFilter === c.key ? 'bg-turquoise-500 text-petrol-950 border-turquoise-500' : 'border-[var(--border-color)] hover:border-turquoise-400'}">
+          ${c.label}
+        </button>
+      `).join('');
+    }
+
+    function setFilter(key) {
+      activeFilter = key;
+      renderFilters();
+      renderPlatforms();
+    }
+
+    function renderPlatforms() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const container = document.getElementById('platforms-container');
+      container.className = currentView === 'grid'
+        ? 'grid grid-cols-1 md:grid-cols-2 gap-6'
+        : 'flex flex-col gap-5';
+
+      const filtered = platformsData.filter(p => {
+        const matchFilter = activeFilter === 'all' || p.catKey === activeFilter;
+        const matchSearch = !q || p.title[currentLang].toLowerCase().includes(q) || p.desc[currentLang].toLowerCase().includes(q) || p.cat[currentLang].toLowerCase().includes(q);
+        return matchFilter && matchSearch;
       });
-      document.querySelectorAll('.nav-pill').forEach(btn => {
-        const active = btn.dataset.nav === page;
-        btn.className = 'nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ' +
-          (active ? 'bg-turquoise-500 text-petrol-950' : 'glass hover:border-turquoise-400');
-      });
-      window.location.hash = page === 'home' ? '' : '#' + page;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (!filtered.length) {
+        container.innerHTML = '<p class="text-center text-[var(--text-muted)] py-10">' + t('empty') + '</p>';
+        return;
+      }
+      container.innerHTML = [...filtered].sort((a, b) => favs.includes(b.id) - favs.includes(a.id)).map(p => {
+        const isGrid = currentView === 'grid';
+        const isVisited = visited.includes(p.id);
+        return `
+        <article class="glass-card spotlight-card rounded-3xl p-6 flex ${isGrid ? 'flex-col justify-between' : 'flex-col md:flex-row md:items-center justify-between'} gap-6" onmousemove="handleSpotlight(event, this)">
+          <div class="flex ${isGrid ? 'flex-col' : 'flex-col sm:flex-row sm:items-center'} gap-5 relative z-10 flex-1">
+            <div class="flex items-center justify-between ${isGrid ? 'w-full' : ''}">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${p.color} flex items-center justify-center shadow-lg shrink-0">
+                <i data-lucide="${p.icon}" class="w-8 h-8 text-white"></i>
+              </div>
+              <span class="text-3xl font-black opacity-15 ${isGrid ? '' : 'sm:hidden'}">${p.id}</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="hidden sm:inline font-mono text-xs font-bold text-gold-500">${p.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-turquoise-500/15 text-turquoise-600 dark:text-turquoise-400 border border-turquoise-500/20">${p.cat[currentLang]}</span>
+                <span data-status="${p.id}" class="inline-flex items-center gap-1.5 text-[11px] font-semibold">${statusHTML(p.id)}</span>
+                ${isVisited ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400"><i data-lucide="check" class="w-3 h-3"></i>${currentLang === 'ar' ? 'تمت الزيارة' : 'Visited'}</span>` : ''}
+              </div>
+              <h3 class="text-xl font-black mb-1.5">${p.title[currentLang]}</h3>
+              <p class="text-sm text-[var(--text-muted)] leading-relaxed">${p.desc[currentLang]}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 relative z-10 shrink-0 ${isGrid ? 'w-full pt-2' : ''}">
+            <a href="${p.url}" target="_blank" rel="noopener" data-pid="${p.id}" class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-turquoise-500 to-turquoise-600 hover:from-turquoise-400 hover:to-turquoise-500 text-petrol-950 font-extrabold text-sm transition shadow-md shadow-turquoise-500/20">
+              <span>${i18n[currentLang].btn_enter}</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+            <button onclick="toggleFav('${p.id}')" aria-pressed="${favs.includes(p.id)}" aria-label="${t(favs.includes(p.id) ? 'fav_remove' : 'fav_add')}" title="${t(favs.includes(p.id) ? 'fav_remove' : 'fav_add')}" class="p-3 rounded-xl border border-[var(--border-color)] hover:border-gold-400 transition ${favs.includes(p.id) ? 'text-gold-400 border-gold-500/50' : ''}"><i data-lucide="star" class="w-4 h-4 ${favs.includes(p.id) ? 'fill-current' : ''}"></i></button>
+            <button onclick="openQR('${p.id}')" class="p-3 rounded-xl border border-[var(--border-color)] hover:border-gold-400 hover:text-gold-400 transition" title="QR Code">
+              <i data-lucide="qr-code" class="w-4 h-4"></i>
+            </button>
+            <button onclick="copyText('${p.url}')" class="p-3 rounded-xl border border-[var(--border-color)] hover:border-turquoise-400 hover:text-turquoise-400 transition" title="${i18n[currentLang].btn_copy}">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>`;
+      }).join('');
       lucide.createIcons();
     }
 
-    function toggleTheme() {
-      document.documentElement.classList.toggle('dark');
+    function handleSpotlight(e, el) {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
     }
+
+    function openQR(id) {
+      const p = platformsData.find(x => x.id === id);
+      document.getElementById('qr-title').textContent = p.title[currentLang];
+      document.getElementById('qr-url').textContent = p.url;
+      document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(p.url)}`;
+      const modal = document.getElementById('qr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // View Toggle
+    document.getElementById('view-list').onclick = () => {
+      currentView = 'list';
+      document.getElementById('view-list').className = 'p-2 rounded-lg bg-turquoise-500/20 text-turquoise-500 transition';
+      document.getElementById('view-grid').className = 'p-2 rounded-lg text-[var(--text-muted)] hover:text-turquoise-400 transition';
+      renderPlatforms();
+    };
+    document.getElementById('view-grid').onclick = () => {
+      currentView = 'grid';
+      document.getElementById('view-grid').className = 'p-2 rounded-lg bg-turquoise-500/20 text-turquoise-500 transition';
+      document.getElementById('view-list').className = 'p-2 rounded-lg text-[var(--text-muted)] hover:text-turquoise-400 transition';
+      renderPlatforms();
+    };
+
+    document.getElementById('search-input').addEventListener('input', renderPlatforms);
+
+    // Theme Toggle
+    document.getElementById('theme-toggle').onclick = () => {
+      document.documentElement.classList.toggle('dark');
+    };
+
+    function applyLanguage(lang) {
+      currentLang = ['ar', 'en', 'fr'].includes(lang) ? lang : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      const sel = document.getElementById('lang-select');
+      if (sel) sel.value = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang] && i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (i18n[currentLang] && i18n[currentLang][key]) el.placeholder = i18n[currentLang][key];
+      });
+      renderFilters();
+      renderPlatforms();
+      if (typeof renderGuide === 'function') renderGuide();
+      if (typeof paintStatus === 'function') paintStatus();
+      try { localStorage.setItem('rawafed_lang', JSON.stringify(currentLang)); } catch (e) {}
+    }
+    document.getElementById('lang-select').addEventListener('change', e => applyLanguage(e.target.value));
+
+    // Timeline Toggle
+    document.getElementById('timeline-toggle').onclick = () => {
+      const content = document.getElementById('timeline-content');
+      const chev = document.getElementById('timeline-chevron');
+      content.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180');
+    };
+
+    // Smart Guide Toggle
+    document.getElementById('guide-toggle').onclick = () => {
+      document.getElementById('guide-panel').classList.toggle('hidden');
+    };
+    document.getElementById('guide-close').onclick = () => {
+      document.getElementById('guide-panel').classList.add('hidden');
+    };
+
+    // Command Palette open & shortcuts
+    document.getElementById('open-cmd').onclick = () => {
+      document.getElementById('cmd-modal').classList.remove('hidden');
+      document.getElementById('cmd-modal').classList.add('flex');
+      document.getElementById('cmd-input').focus();
+      renderCmd();
+    };
+    document.getElementById('cmd-input').addEventListener('input', e => renderCmd(e.target.value));
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('open-cmd').click();
+      }
+      if (e.key === 'Escape') {
+        closeModal('cmd-modal');
+        closeModal('qr-modal');
+      }
+    });
+
+    // Scroll Progress
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('scroll-progress').style.width = `${(winScroll / height) * 100}%`;
+    });
+
+    // Three.js 3D Background
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 18;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const geo = new THREE.IcosahedronGeometry(7, 2);
+    const mat = new THREE.MeshBasicMaterial({ color: 0x2dd4bf, wireframe: true, transparent: true, opacity: 0.16 });
+    const sphere = new THREE.Mesh(geo, mat);
+    group.add(sphere);
+
+    const ringGeo = new THREE.TorusGeometry(9.8, 0.04, 16, 100);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.35 });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = Math.PI / 2.3;
+    group.add(ring);
+
+    const pGeo = new THREE.BufferGeometry();
+    const pCount = 260;
+    const pos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount * 3; i++) pos[i] = (Math.random() - 0.5) * 45;
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0x2dd4bf, size: 0.12, transparent: true, opacity: 0.5 });
+    const points = new THREE.Points(pGeo, pMat);
+    scene.add(points);
+
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', e => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animate() {
+      if (RM) { renderer.render(scene, camera); return; }
+      requestAnimationFrame(animate);
+      if (document.hidden) return;
+      const scrollY = window.scrollY * 0.001;
+      group.rotation.y += 0.0018;
+      group.rotation.x = mouseY * 0.15 + scrollY;
+      group.rotation.z = mouseX * 0.08;
+      ring.rotation.z -= 0.002;
+      points.rotation.y -= 0.0005;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+
+  <script>
+    /* ===== Enhancements v4 (RAWAFED) ===== */
+    Object.assign(i18n.ar, {
+      guide_q: 'ما دورك؟ سأرشدك للرافد الأنسب',
+      back: 'رجوع',
+      empty: 'لا توجد منصات مطابقة لبحثك',
+      st_checking: 'جارٍ الفحص',
+      st_online: 'متاحة الآن',
+      st_offline: 'غير متاحة حالياً',
+      fav_add: 'تثبيت في المفضلة',
+      fav_remove: 'إزالة من المفضلة',
+      cmd_theme: 'تبديل الوضع الليلي/النهاري',
+      cmd_lang: 'تغيير اللغة'
+    });
+    Object.assign(i18n.en, {
+      guide_q: 'What is your role? I will suggest the best platform',
+      back: 'Back',
+      empty: 'No platforms match your search',
+      st_checking: 'Checking',
+      st_online: 'Online',
+      st_offline: 'Currently unreachable',
+      fav_add: 'Pin to favorites',
+      fav_remove: 'Remove from favorites',
+      cmd_theme: 'Toggle dark/light mode',
+      cmd_lang: 'Switch language'
+    });
+
+    const t = k => i18n[currentLang][k] || k;
+    const $ = id => document.getElementById(id);
+    const store = {
+      get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    };
+
+    let visited = store.get('rawafed_visited', []);
+    let favs = store.get('rawafed_favs', []);
+
+    document.addEventListener('click', e => {
+      const link = e.target.closest('a[data-pid]');
+      if (!link) return;
+      const pid = link.dataset.pid;
+      if (!visited.includes(pid)) {
+        visited = [...visited, pid];
+        store.set('rawafed_visited', visited);
+        renderPlatforms();
+        paintStatus();
+      }
+    });
 
     function showToast(msg) {
-      const el = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = msg;
+      const el = $('toast');
+      $('toast-msg').textContent = msg;
       el.classList.remove('hidden');
       el.classList.add('flex');
-      clearTimeout(showToast.t);
-      showToast.t = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2400);
+      clearTimeout(showToast.tm);
+      showToast.tm = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2600);
     }
 
-    function copyEl(id) {
-      const text = document.getElementById(id).textContent;
-      navigator.clipboard?.writeText(text).then(() => showToast('تم نسخ المحتوى بنجاح'));
-    }
-
-    function downloadTxt(id, filename) {
-      const text = document.getElementById(id).textContent;
-      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('تم تنزيل الملف: ' + filename);
-    }
-
-    function loadFileInto(textareaId, input) {
-      const file = input.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById(textareaId).value = String(reader.result || '').slice(0, 12000);
-        showToast('تم تحميل الملف: ' + file.name);
+    function copyText(text) {
+      const fallback = () => {
+        const a = document.createElement('textarea');
+        a.value = text;
+        document.body.appendChild(a);
+        a.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        a.remove();
+        showToast(t('copied'));
       };
-      reader.readAsText(file, 'utf-8');
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => showToast(t('copied')), fallback);
+      else fallback();
     }
 
-    function genAgent1() {
-      const grade = document.getElementById('a1-grade').value;
-      const lesson = document.getElementById('a1-lesson').value.trim() || 'أساسيات الحوسبة والشبكات';
-      const dur = document.getElementById('a1-duration').value || 45;
-      const notes = document.getElementById('a1-notes').value.trim();
-      document.getElementById('a1-out').textContent =
-`خطة درس — كتاب تكنولوجيا المعلومات (${grade})
-عنوان الدرس: ${lesson} | زمن الحصة: ${dur} دقيقة
-
-1. الأهداف التعليمية:
-   - أن يتعرف الطالب المفاهيم الأساسية لدرس "${lesson}".
-   - أن يطبق خطوات عملية صحيحة مرتبطة بالدرس.
-   - أن يلتزم بقواعد الاستخدام الآمن والأخلاقي للتقنية.
-2. التمهيد (5 دقائق): طرح سؤال محفّز يربط الدرس بخبرات الطلاب اليومية.
-3. العرض والشرح (20 دقيقة): تبسيط المفاهيم مدعوماً بالأمثلة والمخططات.
-4. التطبيق العملي (12 دقيقة): تنفيذ مهمة تطبيقية على جهاز الحاسب.
-5. التقويم والغلق (8 دقائق): أسئلة سريعة وتكليف منزلي تطبيقي.` + (notes ? `
-
-ملاحظات المعلم: ${notes}` : '');
+    const stat = {};
+    function statusHTML(id) {
+      const s = stat[id] || 'checking';
+      const dot = { online: 'bg-emerald-500', offline: 'bg-red-500', checking: 'bg-amber-400' }[s];
+      const tc = { online: 'text-emerald-500', offline: 'text-red-500', checking: 'text-amber-500' }[s];
+      return `<span class="relative w-1.5 h-1.5 rounded-full ${dot} ${s === 'online' ? 'status-dot' : ''}"></span><span class="${tc}">${t('st_' + s)}</span>`;
+    }
+    function paintStatus() {
+      document.querySelectorAll('[data-status]').forEach(el => { el.innerHTML = statusHTML(el.dataset.status); });
+    }
+    async function ping(p) {
+      const c = new AbortController(), tm = setTimeout(() => c.abort(), 8000);
+      try { await fetch(p.url, { mode: 'no-cors', cache: 'no-store', signal: c.signal }); stat[p.id] = 'online'; }
+      catch (e) { stat[p.id] = 'offline'; }
+      clearTimeout(tm);
+      paintStatus();
     }
 
-    function genAgent2() {
-      const content = document.getElementById('a2-content').value.trim() || 'المحتوى المرفوع للمقرر';
-      const type = document.getElementById('a2-type').value;
-      const count = Math.max(1, Math.min(40, Number(document.getElementById('a2-count').value) || 6));
-      const lines = content.split(/[\n.،؛]+/).map(s => s.trim()).filter(s => s.length > 8);
-      const items = Array.from({ length: count }, (_, i) => {
-        const ref = lines[i % Math.max(1, lines.length)] || content.slice(0, 90);
-        if (type === 'اختيار من متعدد') {
-          return `${i + 1}. ما الفكرة الأساسية المرتبطة بـ "${ref.slice(0, 75)}"؟\n   أ) تعريف المفهوم وتطبيقه   ب) تجاهل المعايير   ج) إيقاف التشغيل   د) لا شيء مما سبق`;
-        }
-        if (type === 'صح وخطأ') {
-          return `${i + 1}. (  ) يشير النص إلى أن "${ref.slice(0, 85)}" يمثل مبدأً أساسياً في المقرر.`;
-        }
-        if (type === 'مقالية وتحليلية') {
-          return `${i + 1}. حلّل العبارة التالية وبيّن أثرها التطبيقي: "${ref.slice(0, 95)}".`;
-        }
-        return `${i + 1}. [متنوع] ناقش وطبّق مفهوم: "${ref.slice(0, 85)}".`;
-      }).join('\n\n');
-      document.getElementById('a2-out').textContent = `بنك الأسئلة المولّد (${count} سؤال — ${type}):\n\n${items}`;
+    function toggleFav(id) {
+      favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+      store.set('rawafed_favs', favs);
+      renderPlatforms();
+      paintStatus();
     }
 
-    function genAgent3() {
-      const content = document.getElementById('a3-content').value.trim() || 'المحتوى المرفوع للمقرر';
-      const mode = document.getElementById('a3-mode').value;
-      document.getElementById('a3-out').textContent =
-`أنشطة تعليمية — ${mode}
-المرجع: ${content.slice(0, 120)}
-
-- النشاط 1 (استكشاف): استخراج أبرز المفاهيم والمصطلحات من المحتوى.
-- النشاط 2 (تطبيق): بناء خريطة ذهنية أو نموذج عملي يوضح العلاقات.
-- النشاط 3 (تقويم أقران): عرض المخرجات وتبادل التغذية الراجعة بين المجموعات.
-- معيار التقويم: دقة المحتوى (40%)، التطبيق العملي (40%)، العمل الجماعي (20%).`;
+    const roles = [
+      { ic: '🎓', ar: 'طالب', en: 'Student', fr: 'Étudiant', ids: ['01', '02'], why: { ar: 'ادخل اختبارك الإلكتروني الآمن، أو سجّل إجابتك الشفهية في الوقت المناسب لك.', en: 'Take your secure e-exam or record your oral answer whenever suits you.', fr: 'Passez votre examen sécurisé ou enregistrez votre réponse orale.' } },
+      { ic: '👨‍🏫', ar: 'عضو هيئة تدريس', en: 'Faculty member', fr: 'Enseignant', ids: ['01', '02', '03'], why: { ar: 'أنشئ اختباراتك، وقيّم الإجابات الشفهية، ثم قِس أثر مقررك.', en: 'Build exams, assess oral answers, then measure your course impact.', fr: 'Créez des examens, évaluez l’oral et mesurez l’impact du cours.' } },
+      { ic: '📈', ar: 'مسؤول جودة', en: 'Quality officer', fr: 'Responsable qualité', ids: ['03', '01'], why: { ar: 'ابدأ بمؤشرات الأثر، ثم راجع نتائج التقويم.', en: 'Start with impact indicators, then review assessment results.', fr: 'Consultez les indicateurs d’impact puis les résultats.' } },
+      { ic: '🔬', ar: 'باحث', en: 'Researcher', fr: 'Chercheur', ids: ['05', '04'], why: { ar: 'اطّلع على الإنتاج البحثي، واستفد من الوكلاء الأذكياء في دراستك.', en: 'Browse research output and use the AI Agents hub in your study.', fr: 'Explorez la recherche et utilisez les agents IA.' } }
+    ];
+    let gRole = null;
+    function pickRole(i) { gRole = i; renderGuide(); }
+    function renderGuide() {
+      const b = $('guide-body');
+      if (gRole === null) {
+        b.innerHTML = roles.map((r, i) => `<button onclick="pickRole(${i})" class="w-full text-start p-2.5 rounded-xl border border-[var(--border-color)] hover:border-turquoise-400 transition">${r.ic} ${r[currentLang]}</button>`).join('');
+        return;
+      }
+      const r = roles[gRole];
+      b.innerHTML = `<p class="text-xs leading-relaxed font-medium">${r.why[currentLang]}</p>` + r.ids.map(id => {
+        const p = platformsData.find(x => x.id === id);
+        return `<a href="${p.url}" target="_blank" rel="noopener" data-pid="${id}" class="flex items-center justify-between p-2.5 rounded-xl bg-turquoise-500/15 border border-turquoise-500/30 hover:bg-turquoise-500/25 transition"><span>${p.title[currentLang]}</span><i data-lucide="external-link" class="w-4 h-4"></i></a>`;
+      }).join('') + `<button onclick="pickRole(null)" class="text-[11px] text-[var(--text-muted)] hover:text-turquoise-400">← ${t('back')}</button>`;
+      lucide.createIcons();
     }
 
-    function genAgent4() {
-      const content = document.getElementById('a4-content').value.trim() || 'المحتوى المرفوع للمقرر';
-      const type = document.getElementById('a4-type').value;
-      document.getElementById('a4-out').textContent =
-`مخطط ${type}
-المرجع: ${content.slice(0, 120)}
+    let cmdIdx = 0, cmdItems = [], lastQ = null;
+    function renderCmd(q = '') {
+      q = q.toLowerCase();
+      if (q !== lastQ) { cmdIdx = 0; lastQ = q; }
+      const acts = [
+        { ic: 'palette', l: t('cmd_theme'), act: 'theme' },
+        { ic: 'languages', l: t('cmd_lang'), act: 'lang' },
+        { ic: 'award', l: t('timeline_title'), act: 'awards' }
+      ];
+      cmdItems = [...platformsData.map(p => ({ ic: p.icon, l: p.title[currentLang], s: p.cat[currentLang], href: p.url, pid: p.id })), ...acts].filter(i => i.l.toLowerCase().includes(q));
+      cmdIdx = Math.min(cmdIdx, Math.max(cmdItems.length - 1, 0));
+      $('cmd-results').innerHTML = cmdItems.map((i, n) => `<a href="${i.href || '#'}" ${i.href ? 'target="_blank" rel="noopener"' : ''} ${i.pid ? `data-pid="${i.pid}"` : `data-act="${i.act}"`} class="flex items-center justify-between p-3 rounded-xl transition ${n === cmdIdx ? 'bg-turquoise-500/20' : 'hover:bg-turquoise-500/10'}"><div class="flex items-center gap-3"><i data-lucide="${i.ic}" class="w-4 h-4 text-turquoise-400"></i><span class="font-bold text-sm">${i.l}</span></div><span class="text-xs text-[var(--text-muted)]">${i.s || ''}</span></a>`).join('');
+      lucide.createIcons();
+    }
+    $('cmd-input').addEventListener('keydown', e => {
+      const n = cmdItems.length;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (n) { cmdIdx = (cmdIdx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; renderCmd(e.target.value); } }
+      if (e.key === 'Enter') { const el = $('cmd-results').children[cmdIdx]; if (el) el.click(); }
+    });
+    $('cmd-results').addEventListener('click', e => {
+      const a = e.target.closest('[data-act]');
+      if (!a) return;
+      e.preventDefault();
+      closeModal('cmd-modal');
+      const act = a.dataset.act;
+      if (act === 'theme') $('theme-toggle').click();
+      if (act === 'lang') $('lang-toggle').click();
+      if (act === 'awards') { $('timeline').scrollIntoView(); if ($('timeline-content').classList.contains('hidden')) $('timeline-toggle').click(); }
+    });
+    $('open-cmd').addEventListener('click', () => { $('cmd-input').value = ''; lastQ = null; renderCmd(); });
 
-- الشريحة 1: العنوان والهدف العام للدرس.
-- الشريحة 2: مخطط مفاهيمي بصري للمحتوى.
-- الشريحة 3: إنفوجرافيك ومقطع توضيحي قصير (60 ثانية).
-- الشريحة 4: تطبيق عملي وملخص ختامي.
-- ملاحظات المتحدث: الربط بين الصورة الذهنية والمثال التطبيقي في كل شريحة.`;
+    const themeBtn = $('theme-toggle'), oldTheme = themeBtn.onclick;
+    themeBtn.onclick = () => { oldTheme(); store.set('rawafed_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); };
+    if (store.get('rawafed_theme', 'dark') === 'light') document.documentElement.classList.remove('dark');
+
+    // Accessibility controls
+    let fontScale = store.get('rawafed_font_scale', 100);
+    let highContrast = store.get('rawafed_contrast', false);
+    let reduceMotion = store.get('rawafed_motion', false);
+    let comfortSpacing = store.get('rawafed_spacing', false);
+
+    function applyA11y() {
+      document.documentElement.style.setProperty('--rawafed-font-scale', fontScale + '%');
+      if ($('font-scale-label')) $('font-scale-label').textContent = fontScale + '%';
+      document.documentElement.classList.toggle('high-contrast', highContrast);
+      document.documentElement.classList.toggle('reduce-motion', reduceMotion);
+      document.documentElement.classList.toggle('dyslexia-font', comfortSpacing);
+      if ($('contrast-state')) $('contrast-state').textContent = highContrast ? 'ON' : 'OFF';
+      if ($('motion-state')) $('motion-state').textContent = reduceMotion ? 'ON' : 'OFF';
+      if ($('spacing-state')) $('spacing-state').textContent = comfortSpacing ? 'ON' : 'OFF';
+      store.set('rawafed_font_scale', fontScale);
+      store.set('rawafed_contrast', highContrast);
+      store.set('rawafed_motion', reduceMotion);
+      store.set('rawafed_spacing', comfortSpacing);
     }
 
-    const initialHash = (window.location.hash || '').replace('#', '');
-    navigateTo(pages.includes(initialHash) ? initialHash : 'home');
+    $('a11y-toggle').addEventListener('click', () => {
+      const panel = $('a11y-panel');
+      const isHidden = panel.classList.toggle('hidden');
+      $('a11y-toggle').setAttribute('aria-expanded', String(!isHidden));
+    });
+    $('a11y-close').addEventListener('click', () => {
+      $('a11y-panel').classList.add('hidden');
+      $('a11y-toggle').setAttribute('aria-expanded', 'false');
+    });
+    $('font-dec').addEventListener('click', () => { fontScale = Math.max(85, fontScale - 10); applyA11y(); });
+    $('font-inc').addEventListener('click', () => { fontScale = Math.min(135, fontScale + 10); applyA11y(); });
+    $('font-reset').addEventListener('click', () => { fontScale = 100; applyA11y(); });
+    $('toggle-contrast').addEventListener('click', () => { highContrast = !highContrast; applyA11y(); });
+    $('toggle-motion').addEventListener('click', () => { reduceMotion = !reduceMotion; applyA11y(); });
+    $('toggle-spacing').addEventListener('click', () => { comfortSpacing = !comfortSpacing; applyA11y(); });
+
+    applyA11y();
+    applyLanguage(store.get('rawafed_lang', 'ar'));
+    platformsData.forEach(ping);
     lucide.createIcons();
   </script>
+
 </body>
 </html>
